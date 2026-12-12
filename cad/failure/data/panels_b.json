@@ -1,0 +1,1281 @@
+[
+ {
+  "key": "C14",
+  "evidence": {
+   "capture_mm": 3.2,
+   "insertion_N": 40,
+   "retention_N": 200,
+   "removal_N": 10,
+   "release": "trigger",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 2,
+   "voxels_spanned": 1,
+   "arms": 1,
+   "cycle_life": "~1,000"
+  },
+  "modes": [
+   {
+    "family": "F1",
+    "mode": "Pilot noses miss bores; retracted bolts only 2.5 mm clear of the strut window",
+    "cause": "Base + D415 pose error beyond ±3.2 mm nose capture",
+    "effect": "Insertion stalls, retry",
+    "S": 3,
+    "O": 2,
+    "D": 1,
+    "evidence": "capture: ±3.2 mm noses, bolts clear window ~2.5 mm",
+    "mitigation": "Lengthen datum and diamond noses to 20 mm with 5 mm chamfers so they engage well before the bolts"
+   },
+   {
+    "family": "F2",
+    "mode": "Heart-cam misses its notch; plunger rides back up and bolts retract",
+    "cause": "Short push stroke (panel not fully seated) or follower skipping in the PETG track",
+    "effect": "Panel sits on its noses unlocked; looks installed",
+    "S": 4,
+    "O": 3,
+    "D": 2,
+    "evidence": "cons: state ambiguous if a click is missed; REV verify: handle height",
+    "mitigation": "Add a lock flag ring under the handle readable by the D415 plus a 20 N pull-test step"
+   },
+   {
+    "family": "F12",
+    "mode": "Any ~30 N push on the exposed handle unlocks the panel",
+    "cause": "Push-push trigger is the front-face handle: bump by arm, neighbour work or a person",
+    "effect": "Bolts retract; panel held only by nose friction",
+    "S": 4,
+    "O": 3,
+    "D": 3,
+    "evidence": "calc: ~30 N click; principle: second push releases",
+    "mitigation": "Recess the handle inside a guard collar and require push + 15° twist to unlock (two-motion release)"
+   },
+   {
+    "family": "F10",
+    "mode": "Steel follower wears the PETG heart-cam track; clicks become unreliable",
+    "cause": "Sliding steel pin in an FDM track, dirt in the cam",
+    "effect": "Missed locks or releases after hundreds of cycles",
+    "S": 3,
+    "O": 3,
+    "D": 3,
+    "evidence": "REV: wear heart-cam track, life ~1,000; cons: wear and dirt",
+    "mitigation": "Use a catalogue push-push cartridge or a machined acetal/steel cam insert in the housing"
+   },
+   {
+    "family": "F11",
+    "mode": "Bolts stick in PETG guides; small return springs fail to retract them",
+    "cause": "Swollen or burred FDM guide slots, weak return springs, dirt",
+    "effect": "Panel cannot lift; lift drags bolts on the struts",
+    "S": 4,
+    "O": 2,
+    "D": 3,
+    "evidence": "principle: return springs pull bolts in; parts: PETG bolt guides",
+    "mitigation": "T-slot cone that pulls the bolts in positively on the up-stroke; bronze guide bushes"
+   },
+   {
+    "family": "F9",
+    "mode": "Bolts bear only 3.5 mm under the 5 x 5 PLA corner struts",
+    "cause": "Outward shock or pry concentrated on one strut",
+    "effect": "Strut bends or bolt slips off; panel loosens",
+    "S": 4,
+    "O": 1,
+    "D": 5,
+    "evidence": "calc: ~200 N before struts bend; cons: bolts ~3.5 mm under strut",
+    "mitigation": "Move bolts to ±20 mm beside each boss for 6+ mm engagement next to the node (variant)"
+   },
+   {
+    "family": "F15",
+    "mode": "Regolith jams the heart-cam track and bolt guides; PETG embrittles",
+    "cause": "Exposed fine cam track and sliding bolts, -170 to +120 °C",
+    "effect": "Cannot lock or unlock",
+    "S": 4,
+    "O": 4,
+    "D": 4,
+    "evidence": "cons: dirt sensitivity; parts: PETG housing and guides",
+    "mitigation": "Shroud the cam housing, bolts in sealed bronze bushes with MoS2, space-rated polymer housing"
+   }
+  ]
+ },
+ {
+  "key": "C15",
+  "evidence": {
+   "capture_mm": 3.0,
+   "insertion_N": 0,
+   "retention_N": 300,
+   "removal_N": 0,
+   "release": "reverse motion",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 4,
+   "voxels_spanned": 1,
+   "arms": 1,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F1",
+    "mode": "Four chamfered pins must all enter Ø20 bores at once",
+    "cause": "Yaw or lateral error beyond ±3 mm; 0.2 mm clearance",
+    "effect": "Insertion stalls, retry",
+    "S": 3,
+    "O": 2,
+    "D": 1,
+    "evidence": "capture: ±3 mm then ±0.2 mm, pins are the locators",
+    "mitigation": "Make the datum pin 3 mm longer so pins enter one at a time"
+   },
+   {
+    "family": "F4",
+    "mode": "Four Ø19.6 turned pins fight the printed four-boss pattern",
+    "cause": "Boss position error ±0.3 mm vs 0.2 mm radial clearance",
+    "effect": "High insertion force, pin preload, boss cracking",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "principle: pin Ø19.6 in each Ø20 bore; code: same pin_body x4",
+    "mitigation": "Keep one round datum pin and one diamond pin; turn the other two to Ø18 (dogs still reach Ø23)"
+   },
+   {
+    "family": "F2",
+    "mode": "One pin's dogs stay partly retracted; tab gap still reads 'locked'",
+    "cause": "Bowden cable drag vs ~5 N dog springs, or seat 0.6 mm short of dog clearance",
+    "effect": "That boss unlatched; retention reduced unseen",
+    "S": 4,
+    "O": 3,
+    "D": 3,
+    "evidence": "cons: cable friction; code: dog top 0.6 mm under boss end; verify: tab gap only",
+    "mitigation": "Per-pin dog flag visible to the D415 and a 50 N pull-test after release"
+   },
+   {
+    "family": "F11",
+    "mode": "A cable frays or slips its yoke; that pin's dogs stay out",
+    "cause": "Four separate Bowden cables, adjustment drift",
+    "effect": "Lift pulls on one PLA boss end ring; needs a human",
+    "S": 4,
+    "O": 2,
+    "D": 3,
+    "evidence": "REV fallback: squeeze by hand (human only)",
+    "mitigation": "Replace cables by a rigid push-rod yoke (variant) and add a 2F-85 pull-ring override"
+   },
+   {
+    "family": "F12",
+    "mode": "Squeeze tabs on the front face pressed together releases all dogs",
+    "cause": "Two-sided squeeze by a gripper or hand at ~70 N",
+    "effect": "Panel freed while in service",
+    "S": 4,
+    "O": 1,
+    "D": 4,
+    "evidence": "calc: ~70 N squeeze; actuation: grasp releases",
+    "mitigation": "Recess tabs below a guard lip and raise spring preload so release needs >100 N"
+   },
+   {
+    "family": "F15",
+    "mode": "Regolith and cold stiffen cables, tab rails and eight spring dogs",
+    "cause": "Exposed cables in standoff gap, sliding dogs in cross-slots",
+    "effect": "Dogs do not retract or extend",
+    "S": 4,
+    "O": 4,
+    "D": 4,
+    "evidence": "parts: 4 Bowden cables, 8 steel dogs, springs",
+    "mitigation": "Booted pin slots, rods instead of cables, dry-lubricated stainless dogs"
+   }
+  ]
+ },
+ {
+  "key": "C16",
+  "evidence": {
+   "capture_mm": 3.2,
+   "insertion_N": 40,
+   "retention_N": 200,
+   "removal_N": 30,
+   "release": "trigger",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 2,
+   "voxels_spanned": 1,
+   "arms": 1,
+   "cycle_life": "~1,000"
+  },
+  "modes": [
+   {
+    "family": "F1",
+    "mode": "Noses or bolt bevels miss on approach",
+    "cause": "Pose error beyond ±3.2 mm nose capture",
+    "effect": "Stall, retry",
+    "S": 3,
+    "O": 2,
+    "D": 1,
+    "evidence": "capture: ±3.2 mm noses, bevel accepts ~3 mm",
+    "mitigation": "Longer chamfered datum nose; search-and-insert with force feedback"
+   },
+   {
+    "family": "F2",
+    "mode": "One bolt rests on the strut face instead of passing under it",
+    "cause": "Seat stops 0.6 mm short (stack-up, voxel compliance under 40 N)",
+    "effect": "Three of four bolts latched; clicks merge in the force trace",
+    "S": 4,
+    "O": 3,
+    "D": 2,
+    "evidence": "code: bolt top 0.6 mm under strut; install: four clicks at ~40 N",
+    "mitigation": "Bolt top 1.5 mm below strut with ramped top face; 30 N pull-test after seating"
+   },
+   {
+    "family": "F12",
+    "mode": "A >30 N pull on the handle unlatches the panel",
+    "cause": "Release trigger is the front-face grasp key; snag or person pulls it",
+    "effect": "All bolts retract; panel comes off",
+    "S": 4,
+    "O": 2,
+    "D": 3,
+    "evidence": "calc: release ~30 N; pros: pull on panel cannot open it",
+    "mitigation": "Two-motion release: rotate handle 30° before the pull retracts bolts; threshold 60 N"
+   },
+   {
+    "family": "F11",
+    "mode": "Cable stretch or slip leaves one bolt out when the handle lifts",
+    "cause": "Four short cables, no positive retraction",
+    "effect": "Panel pulls on a strut; human needed",
+    "S": 4,
+    "O": 2,
+    "D": 3,
+    "evidence": "cons: cables need adjustment, lost handle = locked panel",
+    "mitigation": "Rigid levers/rods from the plunger yoke; second pull-ring reachable by the 2F-85"
+   },
+   {
+    "family": "F13",
+    "mode": "Bolts slide out from under the PLA struts while loaded",
+    "cause": "Plunger preload reacts through the bolts during release",
+    "effect": "Struts' undersides scored each cycle",
+    "S": 2,
+    "O": 3,
+    "D": 4,
+    "evidence": "REV: bolts slide out under ~30 N on the struts",
+    "mitigation": "Bronze roller or acetal tip on each bolt top; stop on housing unloads bolts before they slide"
+   },
+   {
+    "family": "F10",
+    "mode": "Cables stretch; release threshold and bolt throw drift",
+    "cause": "Cable creep and wear over cycles",
+    "effect": "Bolts retract early or not fully",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "REV: cables stretch, life ~1,000; tests: release force over 200 cycles",
+    "mitigation": "Solid rods instead of cables, or adjustable cable stops checked by handle travel"
+   },
+   {
+    "family": "F15",
+    "mode": "Regolith in bolt guides and cables; PETG guides embrittle",
+    "cause": "Exposed sliding bolts and cables",
+    "effect": "Bolts jam in or out",
+    "S": 4,
+    "O": 4,
+    "D": 4,
+    "evidence": "parts: bolts in PETG guides, 4 cables",
+    "mitigation": "Booted bolt guides, rods not cables, dry lubricant, space-rated guide material"
+   }
+  ]
+ },
+ {
+  "key": "C17",
+  "evidence": {
+   "capture_mm": 3.2,
+   "insertion_N": 40,
+   "retention_N": 60,
+   "removal_N": 60,
+   "release": "pull-off",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 2,
+   "voxels_spanned": 1,
+   "arms": 1,
+   "cycle_life": "~1,000"
+  },
+  "modes": [
+   {
+    "family": "F1",
+    "mode": "Pilot noses miss bores",
+    "cause": "Pose error beyond ±3.2 mm",
+    "effect": "Retry",
+    "S": 3,
+    "O": 2,
+    "D": 1,
+    "evidence": "capture: ±3.2 mm; tongues tolerate bar error",
+    "mitigation": "Longer 5 mm chamfers on the datum and diamond noses"
+   },
+   {
+    "family": "F12",
+    "mode": "~60 N outward pull pops all eight tongues (closest: unintended release)",
+    "cause": "Snap retention is pull-off by design; snag or person pulls the handle",
+    "effect": "Panel falls off the wall",
+    "S": 5,
+    "O": 2,
+    "D": 5,
+    "evidence": "calc: ~60 N out; cons: retention stays low",
+    "mitigation": "Move to C23 key release so catch faces can be square, ~150 N retention"
+   },
+   {
+    "family": "F13",
+    "mode": "Stainless tongue edges scrape the PLA diamond bars each removal",
+    "cause": "60 N pull-off through slender 5 x 5 bars",
+    "effect": "Bars wear and bend; voxel damage accumulates",
+    "S": 4,
+    "O": 3,
+    "D": 4,
+    "evidence": "REV: voxel_load_N 60, tongues scrape PLA bars",
+    "mitigation": "Key release (C23) or radiused, acetal-capped tongue tips; bear near bar nodes"
+   },
+   {
+    "family": "F10",
+    "mode": "Tongue root fatigue cracks in 1.0 mm 301 half-hard skin",
+    "cause": "~3 mm deflection in and out every cycle at the lanced root",
+    "effect": "Lost tongue; cracked tongue = new panel",
+    "S": 3,
+    "O": 3,
+    "D": 3,
+    "evidence": "calc_text: root is fatigue-critical; REV life ~1,000",
+    "mitigation": "2 mm root relief radius, wider root, form along rolling direction, shot-peen"
+   },
+   {
+    "family": "F2",
+    "mode": "One tongue lands on top of its bar, not under it",
+    "cause": "Forming springback or bar position error",
+    "effect": "Retention reduced; clicks merge in the 40 N trace",
+    "S": 3,
+    "O": 3,
+    "D": 3,
+    "evidence": "checks: 4.4 mm3 tongue overlap; tests: forming springback",
+    "mitigation": "D415 sight line through lance windows to each tongue tip; 30 N pull-test"
+   },
+   {
+    "family": "F3",
+    "mode": "Handle on the 1.0 mm skin dishes under 60 N pull and 40 N push",
+    "cause": "Thin skin around the handle mount",
+    "effect": "Handle tilts; grasp pose drifts",
+    "S": 3,
+    "O": 2,
+    "D": 2,
+    "evidence": "parts: one 1.0 mm 301 skin + handle; calc 40/60 N",
+    "mitigation": "Stainless doubler plate under the handle to spread the load"
+   },
+   {
+    "family": "F15",
+    "mode": "Cold-brittle PLA bars crack under tongue snap and pull loads",
+    "cause": "-170 °C PLA under 40 N / 60 N bar loading",
+    "effect": "Bar fracture, panel loose",
+    "S": 4,
+    "O": 3,
+    "D": 4,
+    "evidence": "REV: 60 N through bars; no sliding mechanism",
+    "mitigation": "Tongues on the corner struts near nodes (variant); key release to drop pull loads"
+   }
+  ]
+ },
+ {
+  "key": "C18",
+  "evidence": {
+   "capture_mm": 3.2,
+   "insertion_N": 10,
+   "retention_N": 150,
+   "removal_N": 0,
+   "release": "powered",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 2,
+   "voxels_spanned": 1,
+   "arms": 1,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F1",
+    "mode": "Arms enter window with only ~2 mm margin after the noses",
+    "cause": "Pose error near ±3.2 mm capture",
+    "effect": "Arm tip hits bar, retry",
+    "S": 3,
+    "O": 2,
+    "D": 1,
+    "evidence": "capture: ±3.2 mm, ~2 mm arm-to-window margin",
+    "mitigation": "Narrower arm tips for 4 mm window margin"
+   },
+   {
+    "family": "F11",
+    "mode": "Flat 18650 cells, servo or firmware fault leave the panel locked",
+    "cause": "BLE listening drains cells over months; no charging path; plastic servo gears",
+    "effect": "Cannot unlock without a human",
+    "S": 4,
+    "O": 4,
+    "D": 2,
+    "evidence": "REV: battery must be charged, dead battery = locked panel",
+    "mitigation": "Power via fingertip contacts (variant) and a 2F-85-turnable hex on the hub as override"
+   },
+   {
+    "family": "F12",
+    "mode": "Brown-out reset or mis-addressed BLE command drives arms to unlock",
+    "cause": "Hobby servo jumps to default pulse on boot; firmware error",
+    "effect": "Panel unlocked in service",
+    "S": 4,
+    "O": 2,
+    "D": 4,
+    "evidence": "principle: servo turns arms on command; ESP32 + BLE",
+    "mitigation": "No motion on boot, authenticated per-panel command; self-locking worm drive"
+   },
+   {
+    "family": "F2",
+    "mode": "Single seat switch closes before the panel is fully down",
+    "cause": "Switch beside one foot only; tilted seat",
+    "effect": "Arms jam on bar side; BLE says 'locked' from a timer",
+    "S": 4,
+    "O": 2,
+    "D": 3,
+    "evidence": "principle: one microswitch near one foot",
+    "mitigation": "Two seat switches on diagonal feet and a hall sensor on the hub for real arm angle"
+   },
+   {
+    "family": "F8",
+    "mode": "Unpowered spider drifts off the 15° lock angle",
+    "cause": "Wave spring removed; only MG90 gear friction and ball plunger hold",
+    "effect": "Arms walk out under vibration",
+    "S": 4,
+    "O": 2,
+    "D": 3,
+    "evidence": "code: wave spring and thrust washer dropped from C5 statics",
+    "mitigation": "Self-locking worm drive or keep C5's wave spring with an over-centre detent"
+   },
+   {
+    "family": "F7",
+    "mode": "PLA diamond bars creep under steady wedge-pad preload",
+    "cause": "Preload set by wedge interference with no metal spring",
+    "effect": "Preload lost; panel rattles",
+    "S": 2,
+    "O": 4,
+    "D": 4,
+    "evidence": "calc: bars at ~114 % of 30 MPa at 38 N/arm (C5)",
+    "mitigation": "Restore the steel wave spring so preload is metal-carried"
+   },
+   {
+    "family": "F15",
+    "mode": "Li-ion cells and electronics fail at -170 / +120 °C",
+    "cause": "18650 cells, ESP32, plastic servo gears in the lunar thermal cycle",
+    "effect": "Cannot unlock; cell venting risk",
+    "S": 4,
+    "O": 5,
+    "D": 3,
+    "evidence": "parts: 2 x 18650 + controller board under the skin",
+    "mitigation": "No battery: power through fingertip contacts; space-rated actuator"
+   }
+  ]
+ },
+ {
+  "key": "C19",
+  "evidence": {
+   "capture_mm": 3.0,
+   "insertion_N": 5,
+   "retention_N": 300,
+   "removal_N": 0,
+   "release": "reverse motion",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 4,
+   "voxels_spanned": 1,
+   "arms": 1,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F1",
+    "mode": "Four chamfered pins must enter together",
+    "cause": "Yaw error with 0.2 mm clearance",
+    "effect": "Stall, retry",
+    "S": 3,
+    "O": 2,
+    "D": 1,
+    "evidence": "capture: ±3 mm then ±0.2 mm",
+    "mitigation": "Datum pin 3 mm longer so pins enter one at a time"
+   },
+   {
+    "family": "F4",
+    "mode": "Four Ø19.6 cam pins fight the printed four-boss pattern",
+    "cause": "Boss position error ±0.3 mm vs 0.2 mm clearance",
+    "effect": "Pin preload, high seat force, boss cracking",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "code: same pin_body in all four bores",
+    "mitigation": "One round datum pin, one diamond pin, two pins relieved to Ø18"
+   },
+   {
+    "family": "F2",
+    "mode": "Cam turned short of the detent; dogs part-thrown",
+    "cause": "Twist stopped early by friction or a missed detent",
+    "effect": "Reduced engagement on the boss rings",
+    "S": 4,
+    "O": 2,
+    "D": 1,
+    "evidence": "install: torque rise + detent click; crank angles visible",
+    "mitigation": "Detent only at full 90° and a D415 crank-angle check"
+   },
+   {
+    "family": "F8",
+    "mode": "Cams back-drive from the lock angle under vibration",
+    "cause": "Detent too light",
+    "effect": "Dogs walk in, panel loosens",
+    "S": 4,
+    "O": 1,
+    "D": 3,
+    "evidence": "principle: lobe at dead point; hub detent",
+    "mitigation": "Keep lobe flat exactly at 90° dead point; stronger detent"
+   },
+   {
+    "family": "F3",
+    "mode": "Rotating PETG key or link rods overloaded when a dog strikes the boss end",
+    "cause": "Panel 0.6 mm short of seat; A7 can give ~40 N·m vs 1 N·m needed",
+    "effect": "Key root or Ø3 crank pin breaks",
+    "S": 3,
+    "O": 2,
+    "D": 1,
+    "evidence": "calc: ~1 N·m vs ~40 N·m at A7",
+    "mitigation": "3 N·m torque limit in the twist program; metal insert at the key root"
+   },
+   {
+    "family": "F13",
+    "mode": "Steel dogs fret the 2.5 mm PLA boss end rings",
+    "cause": "0.6 mm axial play, no clamp preload",
+    "effect": "Boss end rings wear; rattle",
+    "S": 2,
+    "O": 3,
+    "D": 4,
+    "evidence": "code: dog top 0.6 mm under boss end; BOSS_OD 25 / bore 20",
+    "mitigation": "Ramped dog tops (variant) to take up play with ~50 N clamp"
+   },
+   {
+    "family": "F11",
+    "mode": "A link rod or crank pin disconnects; that cam stays locked",
+    "cause": "Ø3 crank pin wear or loss",
+    "effect": "Lift pulls on one boss",
+    "S": 4,
+    "O": 1,
+    "D": 3,
+    "evidence": "parts: 4 link rods, Ø3 crank pins; REV fallback hand turn",
+    "mitigation": "Captive shouldered crank pins; D415 crank-angle check before lift"
+   },
+   {
+    "family": "F15",
+    "mode": "Regolith in pin cross-slots and exposed linkage; steel dogs gall on steel cam",
+    "cause": "Metal-on-metal sliding, open linkage on the skin",
+    "effect": "Twist seizes",
+    "S": 4,
+    "O": 3,
+    "D": 3,
+    "evidence": "cons: rods and cranks on top of the skin; dogs in cross-slots",
+    "mitigation": "Cover over linkage, booted slots, bronze dogs on steel cam with dry lube"
+   }
+  ]
+ },
+ {
+  "key": "C20",
+  "evidence": {
+   "capture_mm": 3.0,
+   "insertion_N": 40,
+   "retention_N": 300,
+   "removal_N": 0,
+   "release": "powered",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 4,
+   "voxels_spanned": 1,
+   "arms": 1,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F1",
+    "mode": "Four pins with bevelled dogs must enter together",
+    "cause": "Pose/yaw error",
+    "effect": "Stall, retry",
+    "S": 3,
+    "O": 2,
+    "D": 1,
+    "evidence": "capture: ±3 mm then ±0.2 mm",
+    "mitigation": "Datum pin 3 mm longer so pins enter one at a time"
+   },
+   {
+    "family": "F11",
+    "mode": "Single SMA release through fingertip contacts fails; no robot backup",
+    "cause": "Contact loss, SMA fatigue, cable drag near the ~20 N actuator limit",
+    "effect": "Panel cannot be removed by the robot",
+    "S": 4,
+    "O": 3,
+    "D": 3,
+    "evidence": "calc: ~20 N SMA vs 8 x 2 N springs + cable friction",
+    "mitigation": "Add a 2F-85-pullable ring on the yoke as mechanical backup, or a second SMA"
+   },
+   {
+    "family": "F2",
+    "mode": "Dogs still retracted at install, or one held by cable drag",
+    "cause": "SMA needs 2-5 s to cool after a release; eight clicks merge",
+    "effect": "Panel seated but unlatched",
+    "S": 4,
+    "O": 2,
+    "D": 3,
+    "evidence": "cons: SMA slow to cool (~2-5 s); install: eight clicks",
+    "mitigation": "Wait for SMA cool-down by resistance check; per-pin pull test"
+   },
+   {
+    "family": "F4",
+    "mode": "Four Ø19.6 pins fight the printed four-boss pattern",
+    "cause": "Boss position error vs 0.2 mm clearance",
+    "effect": "Preload, high seat force",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "code: C15 pin_body in all four bores",
+    "mitigation": "Round datum + diamond pin; other two relieved to Ø18"
+   },
+   {
+    "family": "F13",
+    "mode": "Bevelled steel dogs scrape the PLA bore walls each install",
+    "cause": "8 dogs x ~5 N spring force sliding 10 mm",
+    "effect": "Bore wear, looser location",
+    "S": 2,
+    "O": 3,
+    "D": 4,
+    "evidence": "calc: ~5 N per dog to cam in",
+    "mitigation": "Acetal wear caps on the dog bevels"
+   },
+   {
+    "family": "F10",
+    "mode": "Fingertip spring contacts and gold pads wear or contaminate",
+    "cause": "Clamping V-groove tips on PETG handle flats every removal",
+    "effect": "Pulse current too low, release fails",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "REV wear: contacts; verify: actuator current",
+    "mitigation": "Replaceable gold spring-pin contacts; check resistance before the pulse"
+   },
+   {
+    "family": "F14",
+    "mode": "Sun-warmed panel drives the SMA toward its transition",
+    "cause": "Miga-type SMA As ~70 °C; dark panel in sun",
+    "effect": "Partial dog retraction",
+    "S": 4,
+    "O": 1,
+    "D": 4,
+    "evidence": "cons: sensitive to hot environments",
+    "mitigation": "High-temperature SMA (As ≥ 90 °C); reflective actuator cover"
+   },
+   {
+    "family": "F15",
+    "mode": "Lunar day heat releases the SMA; cables and spring dogs collect regolith",
+    "cause": "+120 °C above As, radiation-only cooling, exposed cables",
+    "effect": "Self-release or stuck dogs",
+    "S": 4,
+    "O": 4,
+    "D": 4,
+    "evidence": "parts: SMA actuator, 4 Bowden cables, 8 dogs",
+    "mitigation": "Sealed actuator, high-As SMA, rods instead of cables, booted slots"
+   }
+  ]
+ },
+ {
+  "key": "C21",
+  "evidence": {
+   "capture_mm": 3.2,
+   "insertion_N": 110,
+   "retention_N": 200,
+   "removal_N": 0,
+   "release": "reverse motion",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 2,
+   "voxels_spanned": 1,
+   "arms": 2,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F1",
+    "mode": "Hook toes hit struts on approach (1.5 mm clearance open)",
+    "cause": "Pose error near capture limit",
+    "effect": "Retry",
+    "S": 3,
+    "O": 2,
+    "D": 1,
+    "evidence": "capture: ±3.2 mm; hooks clear struts ~1.5 mm",
+    "mitigation": "Swing hooks 20° open for 3 mm strut clearance"
+   },
+   {
+    "family": "F2",
+    "mode": "Lever stops short of over-centre or preload far off nominal",
+    "cause": "0.8 mm draw vs 0.6 mm toe gap: strut height ±0.3 mm swings preload 0-100 N",
+    "effect": "Loose hook or overclamped strut",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "code: toe 0.6 mm under strut, 0.8 mm draw; calc 40 N preload",
+    "mitigation": "Spring-loaded adjustable draw hook (disc springs) to absorb stack-up"
+   },
+   {
+    "family": "F7",
+    "mode": "PLA corner struts creep under steady 40 N toggle preload",
+    "cause": "Sustained bending of 5 x 5 PLA struts",
+    "effect": "Preload lost; rattle",
+    "S": 2,
+    "O": 4,
+    "D": 4,
+    "evidence": "calc: ~40 N clamp per hook, hooks under struts",
+    "mitigation": "Disc-spring stack in the hook link so creep is taken up by steel"
+   },
+   {
+    "family": "F12",
+    "mode": "Proud lever knob bumped up; that hook opens",
+    "cause": "Levers stand ~25 mm proud, knob ~60 mm above skin, 15 N lift",
+    "effect": "Retention reduced",
+    "S": 3,
+    "O": 2,
+    "D": 3,
+    "evidence": "stack: 60.5 mm above skin; calc: lever lifts with ~15 N",
+    "mitigation": "Toggle latches with secondary safety catch, or one recessed central lever"
+   },
+   {
+    "family": "F6",
+    "mode": "Second arm presses or lifts four levers while arm 1 handles the panel",
+    "cause": "Eight extra actions, reach to edge levers",
+    "effect": "Sequence stalls",
+    "S": 2,
+    "O": 2,
+    "D": 1,
+    "evidence": "REV: actions 5; arms 1-2",
+    "mitigation": "One central lever driving four hooks through rods (variant)"
+   },
+   {
+    "family": "F3",
+    "mode": "Lifting each lever forces an arc path through the PETG knob key",
+    "cause": "Pivot position known only to ±mm",
+    "effect": "Key or pivot overloaded, grasp slip",
+    "S": 3,
+    "O": 3,
+    "D": 1,
+    "evidence": "remove: swing each knob about the lever pivot",
+    "mitigation": "Impedance-controlled arc motion; knob on a small ball joint"
+   },
+   {
+    "family": "F15",
+    "mode": "Regolith in exposed toggle pivots; stainless pins gall",
+    "cause": "Open pin joints, like-metal pairs",
+    "effect": "Stiff levers, incomplete lock",
+    "S": 3,
+    "O": 3,
+    "D": 3,
+    "evidence": "parts: 4 stainless toggle latches, exposed",
+    "mitigation": "Bronze bushings with dry lube and boots over pivots"
+   }
+  ]
+ },
+ {
+  "key": "C22",
+  "evidence": {
+   "capture_mm": 3.0,
+   "insertion_N": 0,
+   "retention_N": 200,
+   "removal_N": 0,
+   "release": "powered",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 4,
+   "voxels_spanned": 1,
+   "arms": 1,
+   "cycle_life": "~1,000"
+  },
+  "modes": [
+   {
+    "family": "F7",
+    "mode": "Bladders leak down; retention fades (closest family: elastomer/air loss, not creep)",
+    "cause": "Permeation through TPU, check-valve seep, PU line joints",
+    "effect": "Panel loose on its noses",
+    "S": 4,
+    "O": 5,
+    "D": 2,
+    "evidence": "cons: depends on holding air; calc: re-check pressure each visit",
+    "mitigation": "Wax-fill variant, or one bladder driving rigid C15 dogs with a mechanical latch"
+   },
+   {
+    "family": "F9",
+    "mode": "One puncture deflates all four bladders via the shared manifold",
+    "cause": "Single manifold and check valve; bladder pinched on 2.5 mm PLA boss edge",
+    "effect": "All retention lost at once",
+    "S": 4,
+    "O": 3,
+    "D": 4,
+    "evidence": "parts: air lines + one manifold, one valve block",
+    "mitigation": "Check valve per bladder; guard ring on nose tube end away from boss edge"
+   },
+   {
+    "family": "F4",
+    "mode": "Four Ø19.6 PETG nose tubes fight the printed four-boss pattern",
+    "cause": "Boss position error vs 0.2 mm clearance",
+    "effect": "Seating force, cracked tubes",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "code: nose_tube r 9.8 in all four bores",
+    "mitigation": "Nose tubes Ø18 except the datum and diamond"
+   },
+   {
+    "family": "F2",
+    "mode": "Nozzle seal leaks during inflate; line pressure reads OK, bladders under-filled",
+    "cause": "Fingertip nozzle misaligned on the valve",
+    "effect": "False 'locked' at low pressure",
+    "S": 4,
+    "O": 3,
+    "D": 2,
+    "evidence": "install: robot reads line pressure to confirm",
+    "mitigation": "Manifold pressure check port; hold 5 s after closing valve to confirm"
+   },
+   {
+    "family": "F11",
+    "mode": "Aged bladder keeps a set and stays >Ø20 after venting",
+    "cause": "Elastomer set, vent passage blocked",
+    "effect": "Lift drags bladder through PLA bore",
+    "S": 4,
+    "O": 2,
+    "D": 3,
+    "evidence": "REV fallback: puncture the bladders",
+    "mitigation": "Pull vacuum through the nozzle to collapse; replaceable bladder cartridges"
+   },
+   {
+    "family": "F14",
+    "mode": "Warm lab softens TPU 95A bladders; they extrude into the bore gap",
+    "cause": "Plain TPU in CAD, not fabric-reinforced",
+    "effect": "Bulge creeps, wear, leak",
+    "S": 3,
+    "O": 2,
+    "D": 3,
+    "evidence": "code: bladder TPU 95A; tests: extrusion margin",
+    "mitigation": "Fabric-reinforced bladder and a relief valve"
+   },
+   {
+    "family": "F15",
+    "mode": "Elastomer embrittles, gas leaks in vacuum, +1 bar extra differential",
+    "cause": "-170 °C elastomer, vacuum",
+    "effect": "Burst or full loss of retention",
+    "S": 4,
+    "O": 5,
+    "D": 4,
+    "evidence": "family causes: pneumatics, elastomers",
+    "mitigation": "Replace air with mechanical dogs (C19-style) for lunar use"
+   }
+  ]
+ },
+ {
+  "key": "C23",
+  "evidence": {
+   "capture_mm": 3.2,
+   "insertion_N": 40,
+   "retention_N": 60,
+   "removal_N": 0,
+   "release": "tool",
+   "release_backup": true,
+   "printed_preload": false,
+   "rigid_locators": 2,
+   "voxels_spanned": 1,
+   "arms": 1,
+   "cycle_life": "~1,000"
+  },
+  "modes": [
+   {
+    "family": "F12",
+    "mode": "~60 N outward pull pops the tongues (closest: unintended release)",
+    "cause": "Same inclined catch faces as C17",
+    "effect": "Panel falls off",
+    "S": 5,
+    "O": 2,
+    "D": 5,
+    "evidence": "calc: retention ~60 N as C17",
+    "mitigation": "With the key doing removal, make catch faces square for ~150 N retention"
+   },
+   {
+    "family": "F2",
+    "mode": "One tongue lands on its bar, not under it",
+    "cause": "Springback or bar position error",
+    "effect": "Retention reduced unseen",
+    "S": 3,
+    "O": 3,
+    "D": 3,
+    "evidence": "checks: tongue overlap 4.4 mm3; install eight clicks",
+    "mitigation": "D415 view of tongue tips through lance windows; 30 N pull test"
+   },
+   {
+    "family": "F1",
+    "mode": "Key blades miss the eight lance windows",
+    "cause": "Key pose error in the gripper beyond ±2 mm lead-in",
+    "effect": "Blades hit skin, retry",
+    "S": 3,
+    "O": 3,
+    "D": 1,
+    "evidence": "capture: blades ±2 mm lead-in",
+    "mitigation": "Centre the key on a cone over the handle cap before blades engage"
+   },
+   {
+    "family": "F3",
+    "mode": "Key's spring catches slip off the PETG handle cap during carry",
+    "cause": "Two small catches hold the 820 g panel",
+    "effect": "Panel drops on the way to the rack",
+    "S": 5,
+    "O": 2,
+    "D": 2,
+    "evidence": "principle: two spring catches under the handle cap; mass 820 g",
+    "mitigation": "Positive bayonet catch on a metal handle cap"
+   },
+   {
+    "family": "F11",
+    "mode": "A tongue is not levered clear; key lift drags it over its bar",
+    "cause": "Blade length vs tongue springback; dirt in windows",
+    "effect": "Removal stalls; pull-off fallback",
+    "S": 3,
+    "O": 3,
+    "D": 1,
+    "evidence": "REV fallback: pull straight off (~60 N)",
+    "mitigation": "Blades drive each tongue to 20° against a stop"
+   },
+   {
+    "family": "F10",
+    "mode": "Tongue root fatigue from snap plus 15° lever every cycle",
+    "cause": "1.0 mm 301 half-hard lanced root",
+    "effect": "Cracked tongue = new panel",
+    "S": 3,
+    "O": 3,
+    "D": 3,
+    "evidence": "tests: tongue fatigue; REV life ~1,000",
+    "mitigation": "Root relief radius, wider root, shot-peen"
+   },
+   {
+    "family": "F13",
+    "mode": "Install still drives eight tongues past the PLA bars at 40 N",
+    "cause": "Tongue edges slide on bar tops",
+    "effect": "Bar wear",
+    "S": 2,
+    "O": 3,
+    "D": 4,
+    "evidence": "calc: ~40 N in; removal 0 N",
+    "mitigation": "Radiused, acetal-capped tongue tips"
+   },
+   {
+    "family": "F15",
+    "mode": "Regolith clogs lance windows; cold PLA bars crack under snap loads",
+    "cause": "Open windows, -170 °C PLA",
+    "effect": "Key cannot release; bar fracture",
+    "S": 4,
+    "O": 3,
+    "D": 4,
+    "evidence": "cons: lance windows must stay clear",
+    "mitigation": "Shield windows; tongues bear near bar nodes"
+   }
+  ]
+ },
+ {
+  "key": "C24",
+  "evidence": {
+   "capture_mm": 3.0,
+   "insertion_N": 5,
+   "retention_N": 300,
+   "removal_N": 0,
+   "release": "reverse motion",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 2,
+   "voxels_spanned": 2,
+   "arms": 1,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F1",
+    "mode": "Robot must find the seam; two pins enter Ø20 bores of two voxels",
+    "cause": "Seam pose error beyond ±3 mm",
+    "effect": "Retry",
+    "S": 3,
+    "O": 2,
+    "D": 1,
+    "evidence": "capture: ±3 mm then ±0.2 mm",
+    "mitigation": "Fiducial on each voxel near the seam; longer datum pin"
+   },
+   {
+    "family": "F4",
+    "mode": "Two identical Ø19.6 pins in bosses of two voxels 43.6 mm apart",
+    "cause": "Voxel-to-voxel seam offset; text says relieved pin, CAD has two round",
+    "effect": "Jam or preloaded pins",
+    "S": 3,
+    "O": 3,
+    "D": 3,
+    "evidence": "code: c19.pin_body for both seam bores",
+    "mitigation": "Make pin 2 a diamond pin relieved along X; float the seam foot"
+   },
+   {
+    "family": "F4",
+    "mode": "Panel ties the seam: voxel relative motion loads pins (closest family; in service)",
+    "cause": "Lattice loads and thermal shifts across the seam",
+    "effect": "Boss rings and dogs fatigue",
+    "S": 2,
+    "O": 3,
+    "D": 4,
+    "evidence": "pros: each panel clamps a lattice seam",
+    "mitigation": "Pin 2 in a ±0.5 mm elastomer-centred bush so the panel is not a structural tie"
+   },
+   {
+    "family": "F9",
+    "mode": "Corner pull pries the panel about opposite corner pads",
+    "cause": "Retention only at centre; ~2x load on two PLA boss end rings",
+    "effect": "Boss ring cracks",
+    "S": 5,
+    "O": 1,
+    "D": 5,
+    "evidence": "cons: edges held only by stiffness and corner pads",
+    "mitigation": "Add two pins in edge-midpoint bosses (variant) or edge hold-down hooks"
+   },
+   {
+    "family": "F8",
+    "mode": "Gear train back-drives off the lock angle",
+    "cause": "No detent part in CAD; text claims one",
+    "effect": "Dogs walk in",
+    "S": 4,
+    "O": 2,
+    "D": 3,
+    "evidence": "parts_note: no detent listed; REV verify: handle angle",
+    "mitigation": "Ball-plunger detent on the drive gear at 0° and 90°"
+   },
+   {
+    "family": "F2",
+    "mode": "Cams stopped short of 90°",
+    "cause": "Friction or early stop",
+    "effect": "Partial engagement",
+    "S": 4,
+    "O": 2,
+    "D": 1,
+    "evidence": "install: torque rise + detent",
+    "mitigation": "Detent only at full 90°; D415 handle-angle check"
+   },
+   {
+    "family": "F15",
+    "mode": "Open 1:1 spur gears under the handle collect regolith",
+    "cause": "Exposed gear mesh, steel dogs on steel cams",
+    "effect": "Twist seizes",
+    "S": 4,
+    "O": 4,
+    "D": 3,
+    "evidence": "code: spur gears above the skin, gear plate below",
+    "mitigation": "Sealed gear cover, dry-lubricated gears, bronze dogs"
+   }
+  ]
+ },
+ {
+  "key": "C25",
+  "evidence": {
+   "capture_mm": 3.0,
+   "insertion_N": 20,
+   "retention_N": 300,
+   "removal_N": 0,
+   "release": "powered",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 2,
+   "voxels_spanned": 2,
+   "arms": 1,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F11",
+    "mode": "Single SMA release through fingertip contacts; no robot backup",
+    "cause": "Contact loss or SMA fault; margin better than C20",
+    "effect": "Panel stuck on removal day",
+    "S": 4,
+    "O": 2,
+    "D": 3,
+    "evidence": "calc: ~20 N SMA vs 4 x 2 N springs",
+    "mitigation": "2F-85-pullable ring on the yoke as mechanical backup"
+   },
+   {
+    "family": "F4",
+    "mode": "Two Ø19.6 pins in two voxels; panel also ties the seam",
+    "cause": "Seam offset vs 0.2 mm clearance; lattice motion",
+    "effect": "Jam at install, pin/boss loading in service",
+    "S": 3,
+    "O": 3,
+    "D": 3,
+    "evidence": "code: C15 pin_body at both seam bores",
+    "mitigation": "Diamond-relieve pin 2 across the seam and float it ±0.5 mm"
+   },
+   {
+    "family": "F2",
+    "mode": "Dogs still retracted at install after a recent release",
+    "cause": "SMA cooling 2-5 s; four clicks at ~20 N",
+    "effect": "Seated but unlatched",
+    "S": 4,
+    "O": 2,
+    "D": 3,
+    "evidence": "cons (C20): SMA slow to cool",
+    "mitigation": "Resistance-based cool-down check; pull test"
+   },
+   {
+    "family": "F9",
+    "mode": "Corner pull pries retention concentrated at the centre",
+    "cause": "Two dogs on two boss rings; edges on pads",
+    "effect": "Boss ring cracks",
+    "S": 5,
+    "O": 1,
+    "D": 5,
+    "evidence": "cons: retention concentrated at the centre",
+    "mitigation": "Edge hold-down hooks or extra edge pins"
+   },
+   {
+    "family": "F13",
+    "mode": "Bevelled dogs scrape PLA bore walls each install",
+    "cause": "4 x ~5 N sliding",
+    "effect": "Bore wear",
+    "S": 2,
+    "O": 3,
+    "D": 4,
+    "evidence": "calc: ~5 N per dog",
+    "mitigation": "Acetal caps on dog bevels"
+   },
+   {
+    "family": "F10",
+    "mode": "Fingertip contacts and gold pads wear",
+    "cause": "Clamping each removal",
+    "effect": "Low pulse current",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "REV wear: contacts",
+    "mitigation": "Replaceable spring-pin contacts; resistance check first"
+   },
+   {
+    "family": "F14",
+    "mode": "Sun heats the SMA toward its transition",
+    "cause": "As ~70 °C",
+    "effect": "Partial retraction",
+    "S": 4,
+    "O": 1,
+    "D": 4,
+    "evidence": "cons (C20): sensitive to hot environments",
+    "mitigation": "High-As SMA (≥ 90 °C)"
+   },
+   {
+    "family": "F15",
+    "mode": "Lunar heat fires the SMA; regolith in pins and cables",
+    "cause": "+120 °C, exposed slots",
+    "effect": "Self-release or jam",
+    "S": 4,
+    "O": 4,
+    "D": 4,
+    "evidence": "parts: SMA, cables in seam foot, spring dogs",
+    "mitigation": "Sealed actuator, high-As SMA, booted slots"
+   }
+  ]
+ },
+ {
+  "key": "C26",
+  "evidence": {
+   "capture_mm": 4.0,
+   "insertion_N": 20,
+   "retention_N": 150,
+   "removal_N": 0,
+   "release": "reverse motion",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 4,
+   "voxels_spanned": 4,
+   "arms": 1,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F1",
+    "mode": "Robot must locate a 4-voxel corner",
+    "cause": "Pose error beyond ±4 mm wedge lead-in",
+    "effect": "Retry",
+    "S": 3,
+    "O": 2,
+    "D": 1,
+    "evidence": "capture: ±4 mm corner wedges; >5 mm arm margin",
+    "mitigation": "Fiducials on two voxels; search-and-insert"
+   },
+   {
+    "family": "F4",
+    "mode": "Four rigid PETG centring wedges bear on bars of four different voxels",
+    "cause": "Voxel-to-voxel error stacks; no float",
+    "effect": "Wedge rides on a bar, panel preloaded or unseated",
+    "S": 3,
+    "O": 4,
+    "D": 3,
+    "evidence": "cons: locating from bars of four voxels",
+    "mitigation": "Two diagonal wedges as datum; spring-load the other two ±1 mm"
+   },
+   {
+    "family": "F2",
+    "mode": "Arm under a recessed voxel's bar carries no load",
+    "cause": "Bar height scatter ±0.5 mm vs 0.8 mm wedge pad",
+    "effect": "Three-arm lock; torque looks normal",
+    "S": 3,
+    "O": 3,
+    "D": 3,
+    "evidence": "code: wedge pad 0.8 mm; four voxels",
+    "mitigation": "Spring-finger pad per arm for ±1 mm take-up"
+   },
+   {
+    "family": "F9",
+    "mode": "Slender diamond bars bend under an outward shock",
+    "cause": "Bars at 114 % of 30 MPa at 38 N/arm",
+    "effect": "Voxel bar damage",
+    "S": 5,
+    "O": 1,
+    "D": 5,
+    "evidence": "calc: 34 MPa at 38 N/arm, ~150 N retention",
+    "mitigation": "T-head arms bearing next to both boss pairs (variant)"
+   },
+   {
+    "family": "F7",
+    "mode": "PLA bars creep under steady wedge preload",
+    "cause": "Sustained bending",
+    "effect": "Preload loss, rattle; wave spring takes some up",
+    "S": 2,
+    "O": 3,
+    "D": 4,
+    "evidence": "calc: wave spring ~20 N preload on bars",
+    "mitigation": "Longer-travel wave spring; pads closer to nodes"
+   },
+   {
+    "family": "F8",
+    "mode": "Wedge friction lock walks back from 21°",
+    "cause": "Ramp torque vs detent under vibration",
+    "effect": "Arms rotate out",
+    "S": 4,
+    "O": 2,
+    "D": 3,
+    "evidence": "parts: ball-plunger detent, acetal wedge pads",
+    "mitigation": "Self-locking ramp angle and stronger detent"
+   },
+   {
+    "family": "F13",
+    "mode": "Lift before twisting back pulls 150 N through four bars",
+    "cause": "Program sequence error",
+    "effect": "Bars damaged",
+    "S": 5,
+    "O": 2,
+    "D": 1,
+    "evidence": "REV: remove = twist +21° then lift",
+    "mitigation": "Detent-angle check before lift; 30 N lift force limit"
+   },
+   {
+    "family": "F15",
+    "mode": "Regolith in hub bushing/detent; cold PLA bars under wedge preload",
+    "cause": "Open hub, -170 °C PLA",
+    "effect": "Twist seizes or bar cracks",
+    "S": 4,
+    "O": 3,
+    "D": 4,
+    "evidence": "parts: bronze bushing, wave spring, ball plunger",
+    "mitigation": "Seal the hub; T-head arms at nodes to cut bar stress"
+   }
+  ]
+ }
+]

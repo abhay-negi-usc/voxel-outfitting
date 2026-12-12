@@ -1,0 +1,647 @@
+[
+ {
+  "key": "B1",
+  "redesign": {
+   "change": "PETG pulley key → machined 6061; pulley shaft in a bearing pair in a 3 mm 6061 lid bracket tied to the walls; carry jaw-vertical (key at 0°).",
+   "families": [
+    "F3"
+   ],
+   "images": [
+    "hero",
+    "exploded"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "Rotating 6061 key on its pulley carries the box and 7.4 N·m CoM moment (rev B: shaft in a bearing block in the lid bracket)",
+    "cause": "Carry only valid at key angle 0° (jaw vertical); moment goes key → shaft → bearing pair → bracket → walls",
+    "effect": "Residual: bearing play lets the key tilt; carrying at 90° (after a twist) loads the belt drive",
+    "S": 5,
+    "O": 1,
+    "D": 3,
+    "evidence": "calc: 6061 key, pulley shaft in an angular-contact pair in a flat 80 × 3 mm 6061 lid bracket riveted to the top/bottom walls; 7.4 N·m static / 22 N·m at 3 g → ~92 MPa (SF ~3.0), ~550 N per M4 (SF ~10)",
+    "mitigation": "Robot program: carry only at 0° (A7 angle check); carry test with bearing-play measurement"
+   }
+  ]
+ },
+ {
+  "key": "B2",
+  "redesign": {
+   "change": "6061 squeeze tabs bottom on a machined 6061 slide block when squeezed; fixed 6061 carry key beside them; all on a 3 mm lid bracket tied to the walls.",
+   "families": [
+    "F3"
+   ],
+   "images": [
+    "hero",
+    "exploded"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "Squeeze-carry: 6061 tabs bottomed on a 6061 slide block carry 5 kg and 7.4 N·m (rev B; was PETG tabs on Ø3 rails)",
+    "cause": "Tabs only bottom at full squeeze (~100 N held); a partial squeeze leaves the load on the slides",
+    "effect": "Box rocks in the grasp; dogs part-extended during the approach",
+    "S": 5,
+    "O": 1,
+    "D": 1,
+    "evidence": "calc: 6061 key, 4 × M4 through a 3 mm 6061 lid bracket (channel, 8 mm flanges) riveted to the top/bottom walls; 7.4 N·m static / 22 N·m at 3 g → ~60 MPa in the bracket (SF ~4.6 on yield), ~550 N per M4 (SF ~10); jaw width 44 mm = tabs bottomed (gripper position signal)",
+    "mitigation": "Gripper program: require jaw ≤ 44.5 mm before lifting; fixed key for transport"
+   }
+  ]
+ },
+ {
+  "key": "B3",
+  "redesign": {
+   "change": "Machined 6061 key on a 3 mm 6061 lid bracket (carry jaw-vertical); front override pull key on the yoke cable (detented slide, guard) as a robot-reachable mechanical release.",
+   "families": [
+    "F3",
+    "F11"
+   ],
+   "images": [
+    "hero",
+    "exploded"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "6061 front key with contact pads (PEEK insert) carries the 5 kg box and its 7.4 N·m CoM moment (rev B: machined 6061 on a 3 mm lid bracket)",
+    "cause": "Carried jaw-vertical: weight on the lower fingertip's V-groove; moment into the walls through the bracket",
+    "effect": "Residual: bracket/bolt loosening over cycles, lid dishing if the rivets work loose",
+    "S": 5,
+    "O": 1,
+    "D": 2,
+    "evidence": "calc: 6061 key, 4 × M4 through a 3 mm 6061 lid bracket (channel, 8 mm flanges) riveted to the top/bottom walls; 7.4 N·m static / 22 N·m at 3 g → ~60 MPa in the bracket (SF ~4.6 on yield), ~550 N per M4 (SF ~10)",
+    "mitigation": "Carry test at 3 g-equivalent; thread-locked M4s; check lid deflection under the D415 after carry"
+   },
+   {
+    "family": "F11",
+    "mode": "SMA release fails (contact miss, wire break, fatigue); the robot falls back to the front override pull key",
+    "cause": "Same SMA failure causes as rev A; the backup is a 12 mm pull on a second key (cable to the yoke)",
+    "effect": "Extra regrasp and ~40 N pull; box released without a human",
+    "S": 3,
+    "O": 3,
+    "D": 1,
+    "evidence": "CAD: override pull key + guard on the +Y lid cover, steel cable down the +Y channel to the yoke; reversibility fallback = override key",
+    "mitigation": "Detent ≥30 N against bumps; test override force with the dogs under the static peel"
+   }
+  ]
+ },
+ {
+  "key": "B4",
+  "redesign": {
+   "change": "Spring-plunger dog pins added in the ±Y bores; 90° arc dogs on all three pins; 6061 tabs on a 6061 block plus fixed key on a lid bracket.",
+   "families": [
+    "F9",
+    "F7",
+    "F3"
+   ],
+   "images": [
+    "underside",
+    "hero"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F9",
+    "mode": "Three boss locks (top + ±Y) carry the peel; top pin most loaded (rev A: top pin alone)",
+    "cause": "Boss capacity (~150 N each, estimate) below the 3 g peel share",
+    "effect": "Top boss ring or pin overloads; box tilts out",
+    "S": 5,
+    "O": 1,
+    "D": 4,
+    "evidence": "calc: peel safety ~2.6 at 3 g (rev A ~1.7); retain 450 N",
+    "mitigation": "Peel test of a printed boss at 25 N·m to confirm the 150 N estimate"
+   },
+   {
+    "family": "F7",
+    "mode": "PLA end rings creep under the permanent peel (rev B: two 90° arc dogs per pin, ~77 mm² bearing)",
+    "cause": "Constant ~20 N on the top ring, now spread over half the ring",
+    "effect": "Slow tilt of the box top; rattle",
+    "S": 3,
+    "O": 1,
+    "D": 4,
+    "evidence": "calc: ~0.25 MPa static on PLA (rev A ~1.6 MPa on ~18 mm²)",
+    "mitigation": "1,000 h creep test of a printed boss at the static load"
+   },
+   {
+    "family": "F3",
+    "mode": "Squeezed 6061 tabs (bottomed on the 6061 block) and the fixed key carries the 5 kg box and its 7.4 N·m CoM moment (rev B: machined 6061 on a 3 mm lid bracket)",
+    "cause": "Carried jaw-vertical: weight on the lower fingertip's V-groove; moment into the walls through the bracket",
+    "effect": "Residual: bracket/bolt loosening over cycles, lid dishing if the rivets work loose",
+    "S": 5,
+    "O": 1,
+    "D": 2,
+    "evidence": "calc: 6061 key, 4 × M4 through a 3 mm 6061 lid bracket (channel, 8 mm flanges) riveted to the top/bottom walls; 7.4 N·m static / 22 N·m at 3 g → ~60 MPa in the bracket (SF ~4.6 on yield), ~550 N per M4 (SF ~10)",
+    "mitigation": "Carry test at 3 g-equivalent; thread-locked M4s; check lid deflection under the D415 after carry"
+   },
+   {
+    "family": "F2",
+    "mode": "New: a ±Y plunger pin stays riding on its boss face after the drop (does not snap into the bore)",
+    "cause": "Plunger friction or a bore offset beyond the Ø18-in-Ø20 lead-in",
+    "effect": "Only the top pin (and one side pin) locks; peel margin back near rev A",
+    "S": 3,
+    "O": 2,
+    "D": 3,
+    "evidence": "CAD: ±Y pins are 6 mm spring plungers (compliant in the path sweep); no seat sensor",
+    "mitigation": "Add a flag on each plunger readable by the D415 through the lid edge, or a pull test after install"
+   }
+  ]
+ },
+ {
+  "key": "B5",
+  "redesign": {
+   "change": "Release becomes push-pulse-pull: robot pushes ~90 N toward the wall during the SMA pulse to unload the spigot dogs; ring lip underside ramped 8°; 6061 key on a lid bracket.",
+   "families": [
+    "F11",
+    "F3"
+   ],
+   "images": [
+    "section",
+    "hero"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F11",
+    "mode": "Spigot SMA retracts the dogs while the robot pushes the box ~1 mm in (dogs off the lip); 8° ramped lip helps",
+    "cause": "Push not held through the 1 s pulse, or dust on the lip",
+    "effect": "Dogs stay out; retry the push + pulse",
+    "S": 3,
+    "O": 2,
+    "D": 1,
+    "evidence": "calc: ~70 N static on the dogs; ~90 N push unloads them; ramp gives ~10 N inward on any residual load; pull force at removal shows success",
+    "mitigation": "Force-controlled push during the pulse; release test vs residual load"
+   },
+   {
+    "family": "F3",
+    "mode": "6061 front key with contact pads carries the 5 kg box and its 7.4 N·m CoM moment (rev B: machined 6061 on a 3 mm lid bracket)",
+    "cause": "Carried jaw-vertical: weight on the lower fingertip's V-groove; moment into the walls through the bracket",
+    "effect": "Residual: bracket/bolt loosening over cycles, lid dishing if the rivets work loose",
+    "S": 5,
+    "O": 1,
+    "D": 2,
+    "evidence": "calc: 6061 key, 4 × M4 through a 3 mm 6061 lid bracket (channel, 8 mm flanges) riveted to the top/bottom walls; 7.4 N·m static / 22 N·m at 3 g → ~60 MPa in the bracket (SF ~4.6 on yield), ~550 N per M4 (SF ~10)",
+    "mitigation": "Carry test at 3 g-equivalent; thread-locked M4s; check lid deflection under the D415 after carry"
+   },
+   {
+    "family": "F8",
+    "mode": "New: the 8° ramped lip lets vibration walk the spigot dogs in",
+    "cause": "Ramp angle close to the dry friction angle (~11°); lubricated or polished lip",
+    "effect": "Coupling unlatches in service; box hangs on the dowels only",
+    "S": 5,
+    "O": 1,
+    "D": 4,
+    "evidence": "design: 8° ramp below the friction angle; no test yet",
+    "mitigation": "Vibration test; keep the lip dry/hard-anodised; drop to 5° if creep-in is seen"
+   }
+  ]
+ },
+ {
+  "key": "B6",
+  "redesign": {
+   "change": "Two-dog D-pins in the four shared corner bosses; arc dogs on the seam pins; 2 mm sprung carriers; 6061 key on a lid bracket; override pull key.",
+   "families": [
+    "F9",
+    "F7",
+    "F4",
+    "F3",
+    "F11"
+   ],
+   "images": [
+    "detail",
+    "underside"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F4",
+    "mode": "Out-of-plane step between the two seam voxels (rev B: 2 mm sprung carriers on all six pins; corner D-pins radially sprung)",
+    "cause": "Step beyond ±1 mm or a carrier sticking",
+    "effect": "One pin's dogs not behind its ring; margin reduced (hidden)",
+    "S": 3,
+    "O": 1,
+    "D": 3,
+    "evidence": "CAD: seam feet are 2 mm carrier shoulders on wave springs; D-pins on axial + radial springs (no single-box step check in the build)",
+    "mitigation": "Lattice flatness spec ±1 mm; step test on printed voxels"
+   },
+   {
+    "family": "F9",
+    "mode": "Peel shared by two seam pins + four corner D-pins at the box's top and bottom edges",
+    "cause": "Two-dog D-pin capacity on half a shared boss (~120 N) is an estimate",
+    "effect": "Top D-pins overload; box tilts out",
+    "S": 5,
+    "O": 1,
+    "D": 4,
+    "evidence": "calc: peel safety ~4.1 at 3 g (rev A ~1.8)",
+    "mitigation": "D-pin two-dog pull test on a printed shared boss"
+   },
+   {
+    "family": "F7",
+    "mode": "Seam-boss rings creep under the arc dogs (two 90° arcs, ~77 mm²)",
+    "cause": "Permanent peel share on the seam pins",
+    "effect": "Slow tilt; rattle",
+    "S": 3,
+    "O": 1,
+    "D": 4,
+    "evidence": "calc: ≤0.35 MPa static even at the rev A seam-pin load (rev A ~18 mm²)",
+    "mitigation": "Creep test of a printed boss"
+   },
+   {
+    "family": "F3",
+    "mode": "6061 front key with contact pads carries the 5 kg box and its 7.4 N·m CoM moment (rev B: machined 6061 on a 3 mm lid bracket)",
+    "cause": "Carried jaw-vertical: weight on the lower fingertip's V-groove; moment into the walls through the bracket",
+    "effect": "Residual: bracket/bolt loosening over cycles, lid dishing if the rivets work loose",
+    "S": 5,
+    "O": 1,
+    "D": 2,
+    "evidence": "calc: 6061 key, 4 × M4 through a 3 mm 6061 lid bracket (channel, 8 mm flanges) riveted to the top/bottom walls; 7.4 N·m static / 22 N·m at 3 g → ~60 MPa in the bracket (SF ~4.6 on yield), ~550 N per M4 (SF ~10)",
+    "mitigation": "Carry test at 3 g-equivalent; thread-locked M4s; check lid deflection under the D415 after carry"
+   },
+   {
+    "family": "F11",
+    "mode": "SMA release fails; the robot uses the front override pull key on the yoke cable",
+    "cause": "Contact miss, wire break, fatigue",
+    "effect": "Extra regrasp and pull; no human",
+    "S": 3,
+    "O": 3,
+    "D": 1,
+    "evidence": "CAD: override pull key + guard + cable to the yoke",
+    "mitigation": "Detent ≥30 N; override force test with 12 dogs"
+   },
+   {
+    "family": "F13",
+    "mode": "New: corner D-pins load the shared side bosses (half of each ring, wedge if misaligned)",
+    "cause": "Lattice error at the corner bosses; edge-loaded dogs",
+    "effect": "Shared PLA boss cracks",
+    "S": 5,
+    "O": 1,
+    "D": 4,
+    "evidence": "CAD: corner D-pins relieved 1.5 mm and radially sprung (do not locate)",
+    "mitigation": "Pull and creep test on a shared boss"
+   }
+  ]
+ },
+ {
+  "key": "B7",
+  "redesign": {
+   "change": "Two dogs per D-pin plus diamond-bar hook latches; D-pins 1-2 locate, 3-4 radially sprung, all on axial carriers; 6061 key on bracket; override pull key.",
+   "families": [
+    "F4",
+    "F9",
+    "F3",
+    "F11"
+   ],
+   "images": [
+    "underside",
+    "hero"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F4",
+    "mode": "Lattice pitch error and out-of-plane steps across four voxels (rev B: D-pins 1-2 locate, 3-4 on radial springs; all on 2 mm axial carriers)",
+    "cause": "Errors beyond ±1.5 mm radial / ±1 mm axial float",
+    "effect": "A D-pin wedges or its dogs miss the ring",
+    "S": 3,
+    "O": 1,
+    "D": 3,
+    "evidence": "CAD: D-pins 3-4 relieved to r 8.3 with radial springs; float springs under every bracket (no single-box step check in the build)",
+    "mitigation": "Install test on four printed voxels with steps and pitch error"
+   },
+   {
+    "family": "F9",
+    "mode": "Peel on four two-dog D-pins (~120 N each, est.), hooks on the diamond bars as a secondary catch",
+    "cause": "Partial-ring dog capacity is an estimate",
+    "effect": "Top D-pins overload; hooks catch the box, which tilts out",
+    "S": 4,
+    "O": 2,
+    "D": 4,
+    "evidence": "calc: peel safety ~2.5 at 3 g on the D-pins alone (rev A ~1.5); four hooks ~25 N each not counted",
+    "mitigation": "D-pin two-dog pull test; hook pull-out test on a diamond bar"
+   },
+   {
+    "family": "F3",
+    "mode": "6061 front key with contact pads carries the 5 kg box and its 7.4 N·m CoM moment (rev B: machined 6061 on a 3 mm lid bracket)",
+    "cause": "Carried jaw-vertical: weight on the lower fingertip's V-groove; moment into the walls through the bracket",
+    "effect": "Residual: bracket/bolt loosening over cycles, lid dishing if the rivets work loose",
+    "S": 5,
+    "O": 1,
+    "D": 2,
+    "evidence": "calc: 6061 key, 4 × M4 through a 3 mm 6061 lid bracket (channel, 8 mm flanges) riveted to the top/bottom walls; 7.4 N·m static / 22 N·m at 3 g → ~60 MPa in the bracket (SF ~4.6 on yield), ~550 N per M4 (SF ~10)",
+    "mitigation": "Carry test at 3 g-equivalent; thread-locked M4s; check lid deflection under the D415 after carry"
+   },
+   {
+    "family": "F11",
+    "mode": "SMA release fails; the robot uses the front override pull key on the yoke cable",
+    "cause": "Contact miss, wire break, fatigue",
+    "effect": "Extra regrasp and pull; no human",
+    "S": 3,
+    "O": 3,
+    "D": 1,
+    "evidence": "CAD: override pull key + guard + cable to the yoke (drives 8 dogs + 4 hooks)",
+    "mitigation": "Detent ≥30 N; override force test"
+   },
+   {
+    "family": "F13",
+    "mode": "Shared PLA boss cracked by a wedged D-pin or edge-loaded dog (rev B: two pins float radially, two dogs share the load)",
+    "cause": "Pitch error now taken by springs; residual edge loading on half rings",
+    "effect": "Shared boss cracks",
+    "S": 5,
+    "O": 1,
+    "D": 4,
+    "evidence": "CAD: radial float on D-pins 3-4; two dogs per pin",
+    "mitigation": "Pull test to failure on a shared boss"
+   }
+  ]
+ },
+ {
+  "key": "M1",
+  "redesign": {
+   "change": "Sprung (2 mm) carriers on all 22 dog pins; per-module override pull key on the lid (cable to each yoke via the side walls); 6061 keys on lid brackets.",
+   "families": [
+    "F4",
+    "F11",
+    "F3"
+   ],
+   "images": [
+    "hero",
+    "underside"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "Two 6061 lid keys with contact pads carry ~10 kg per arm with ~15 N·m (rev B: machined 6061 on 3 mm lid brackets tied to the walls)",
+    "cause": "Key and lid no longer limit; each 2F-85 still holds ~2× its rated payload (form-closed fingertips take it in shape)",
+    "effect": "Finger/drive overload or slip in the gripper itself; box drops or tilts in the grasp",
+    "S": 5,
+    "O": 2,
+    "D": 2,
+    "evidence": "calc: 6061 keys, 4 × M4 through 3 mm 6061 lid brackets (70 mm channel, 10 mm flanges) riveted to the top/bottom walls; 14.7 N·m per key static / 44 N·m at 3 g → ~84 MPa (SF ~3.3), ~1.1 kN per M4 (SF ~5)",
+    "mitigation": "Two-arm carry test at 10 kg per arm (slip, finger deflection, F/T); if marginal, limit M boxes to ~10 kg or add a carry fork tool"
+   },
+   {
+    "family": "F4",
+    "mode": "Out-of-plane voxel step under 6 voxels (rev B: every dog pin on a 2 mm sprung carrier landing on its own boss face)",
+    "cause": "Steps beyond the ±1 mm carrier travel, or a carrier sticking in its guide",
+    "effect": "One carrier's dogs not behind its ring; retention margin reduced (hidden)",
+    "S": 3,
+    "O": 1,
+    "D": 3,
+    "evidence": "lattice check (build_boxes_multi): new ±1 mm step cases pass on rev B; rev A left 20 of 22 latches open in both cases",
+    "mitigation": "Spec lattice flatness ≤ ±1 mm; carrier guide in PTFE-lined bush; pull test after install"
+   },
+   {
+    "family": "F11",
+    "mode": "A module's SMA does not fire; the robot pulls that module's override key on the lid",
+    "cause": "Six modules, contacts on both arms, wire or SMA fatigue (rev A occurrence unchanged)",
+    "effect": "Extra one-arm pull per failed module, then lift; no human",
+    "S": 3,
+    "O": 4,
+    "D": 1,
+    "evidence": "CAD: 6 override pull keys (guards, detented slides) with steel cables to the module yokes; lift F/T shows which module held",
+    "mitigation": "Detent ≥30 N; override pull force with 20 kg hanging"
+   }
+  ]
+ },
+ {
+  "key": "M2",
+  "redesign": {
+   "change": "Sprung (2 mm) carriers on all 22 dog pins; 6061 keys on lid brackets, the plunger key in a bush in its bracket.",
+   "families": [
+    "F4",
+    "F3"
+   ],
+   "images": [
+    "hero",
+    "detail"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "6061 fixed key and plunger key carry ~10 kg per arm with ~15 N·m (rev B: machined 6061 on 3 mm lid brackets tied to the walls)",
+    "cause": "Key and lid no longer limit; each 2F-85 still holds ~2× its rated payload (form-closed fingertips take it in shape)",
+    "effect": "Finger/drive overload or slip in the gripper itself; box drops or tilts in the grasp",
+    "S": 5,
+    "O": 2,
+    "D": 2,
+    "evidence": "calc: 6061 keys, 4 × M4 through 3 mm 6061 lid brackets (70 mm channel, 10 mm flanges) riveted to the top/bottom walls; 14.7 N·m per key static / 44 N·m at 3 g → ~84 MPa (SF ~3.3), ~1.1 kN per M4 (SF ~5)",
+    "mitigation": "Two-arm carry test at 10 kg per arm (slip, finger deflection, F/T); if marginal, limit M boxes to ~10 kg or add a carry fork tool"
+   },
+   {
+    "family": "F4",
+    "mode": "Out-of-plane voxel step under 6 voxels (rev B: every dog pin on a 2 mm sprung carrier landing on its own boss face)",
+    "cause": "Steps beyond the ±1 mm carrier travel, or a carrier sticking in its guide",
+    "effect": "One carrier's dogs not behind its ring; retention margin reduced (hidden)",
+    "S": 3,
+    "O": 1,
+    "D": 3,
+    "evidence": "lattice check (build_boxes_multi): new ±1 mm step cases pass on rev B; rev A left 20 of 23 latches open in both cases",
+    "mitigation": "Spec lattice flatness ≤ ±1 mm; carrier guide in PTFE-lined bush; pull test after install"
+   }
+  ]
+ },
+ {
+  "key": "M3",
+  "redesign": {
+   "change": "One 35 N SMA actuator per module (≥2× load, one bus); steel Belleville stacks replace TPU pads; seat washer under the ball; sprung carriers; 6061 keys.",
+   "families": [
+    "F11",
+    "F7",
+    "F4",
+    "F3"
+   ],
+   "images": [
+    "exploded",
+    "detail"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "Two 6061 lid keys with contact pads carry ~10 kg per arm with ~15 N·m (rev B: machined 6061 on 3 mm lid brackets tied to the walls)",
+    "cause": "Key and lid no longer limit; each 2F-85 still holds ~2× its rated payload (form-closed fingertips take it in shape)",
+    "effect": "Finger/drive overload or slip in the gripper itself; box drops or tilts in the grasp",
+    "S": 5,
+    "O": 2,
+    "D": 2,
+    "evidence": "calc: 6061 keys, 4 × M4 through 3 mm 6061 lid brackets (70 mm channel, 10 mm flanges) riveted to the top/bottom walls; 14.7 N·m per key static / 44 N·m at 3 g → ~84 MPa (SF ~3.3), ~1.1 kN per M4 (SF ~5)",
+    "mitigation": "Two-arm carry test at 10 kg per arm (slip, finger deflection, F/T); if marginal, limit M boxes to ~10 kg or add a carry fork tool"
+   },
+   {
+    "family": "F11",
+    "mode": "A module actuator fails to retract its ≤4 pins (six actuators, each ~35 N vs ~15 N load, fed from both handles)",
+    "cause": "SMA fatigue or a wire break in one module; no mechanical backup",
+    "effect": "That module stays latched; human needed",
+    "S": 4,
+    "O": 2,
+    "D": 2,
+    "evidence": "calc: 2.3× force margin per module (rev A ~1× for 11 cables per actuator); a single contact miss no longer halves the release",
+    "mitigation": "Add M1's per-module override key if field data show module failures"
+   },
+   {
+    "family": "F7",
+    "mode": "Ball weight and dog preload creep the PLA (rev B: ball on a DIN 6319 seat washer pair on the boss face; steel Belleville stacks instead of TPU pads)",
+    "cause": "Permanent 196 N weight and ~150 N preload",
+    "effect": "Slow seat drift; preload loss",
+    "S": 3,
+    "O": 1,
+    "D": 4,
+    "evidence": "calc: ~1.2 MPa on the boss face under the washer; no elastomer left in the load path",
+    "mitigation": "1,000 h creep test of the seat on a printed boss"
+   },
+   {
+    "family": "F4",
+    "mode": "Out-of-plane voxel step under 6 voxels (rev B: every dog pin on a 2 mm sprung carrier landing on its own boss face)",
+    "cause": "Steps beyond the ±1 mm carrier travel, or a carrier sticking in its guide",
+    "effect": "One carrier's dogs not behind its ring; retention margin reduced (hidden)",
+    "S": 3,
+    "O": 1,
+    "D": 3,
+    "evidence": "lattice check (build_boxes_multi): new ±1 mm step cases pass on rev B; rev A left 20 of 22 latches open in both cases",
+    "mitigation": "Spec lattice flatness ≤ ±1 mm; carrier guide in PTFE-lined bush; pull test after install"
+   }
+  ]
+ },
+ {
+  "key": "M4",
+  "redesign": {
+   "change": "Mechanical sleeve release: +Y plunger key, Bowden in the +Y wall, cable tree, pusher per stud; steel ball-cage float plates replace TPU bushings; 6061 keys.",
+   "families": [
+    "F11",
+    "F7",
+    "F3"
+   ],
+   "images": [
+    "hero",
+    "section"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "Two 6061 lid keys (the +Y on a release plunger) carry ~10 kg per arm with ~15 N·m (rev B: machined 6061 on 3 mm lid brackets tied to the walls)",
+    "cause": "Key and lid no longer limit; each 2F-85 still holds ~2× its rated payload (form-closed fingertips take it in shape)",
+    "effect": "Finger/drive overload or slip in the gripper itself; box drops or tilts in the grasp",
+    "S": 5,
+    "O": 2,
+    "D": 2,
+    "evidence": "calc: 6061 keys, 4 × M4 through 3 mm 6061 lid brackets (70 mm channel, 10 mm flanges) riveted to the top/bottom walls; 14.7 N·m per key static / 44 N·m at 3 g → ~84 MPa (SF ~3.3), ~1.1 kN per M4 (SF ~5)",
+    "mitigation": "Two-arm carry test at 10 kg per arm (slip, finger deflection, F/T); if marginal, limit M boxes to ~10 kg or add a carry fork tool"
+   },
+   {
+    "family": "F11",
+    "mode": "Adapter SMA sleeves fail to open; the robot pulls the +Y plunger key (cable tree pushes all six sleeves)",
+    "cause": "Pogo/SMA faults as rev A; backup needs ~120 N pull",
+    "effect": "Extra pull; box released without a human",
+    "S": 3,
+    "O": 4,
+    "D": 1,
+    "evidence": "CAD: plunger housing, +Y Bowden in a 6 mm wall channel, cable tree, six sleeve pushers in the studs",
+    "mitigation": "Release-force test with 20 kg hanging; cable-tree adjustment"
+   },
+   {
+    "family": "F7",
+    "mode": "Float mounts creep under the stud tension (rev B: steel ball-cage plates)",
+    "cause": "Permanent peel tension on five studs",
+    "effect": "Stud float stiffens or drifts",
+    "S": 3,
+    "O": 1,
+    "D": 4,
+    "evidence": "BOM: TPU bushings removed; steel ball cages",
+    "mitigation": "Float force and stiffness test"
+   },
+   {
+    "family": "F6",
+    "mode": "New: the 120 N plunger pull must be reacted by the other arm holding 20 kg",
+    "cause": "Coordinated two-arm motion during the backup release",
+    "effect": "Box jerks off the wall; retry",
+    "S": 3,
+    "O": 2,
+    "D": 2,
+    "evidence": "calc: release pull ~120 N on the +Y key",
+    "mitigation": "Force-controlled pull with the other arm in impedance mode"
+   }
+  ]
+ },
+ {
+  "key": "M5",
+  "redesign": {
+   "change": "6061 tabs on machined 6061 slide blocks they bottom on, plus fixed 6061 carry keys, on 3 mm lid brackets; sprung (2 mm) carriers on all 22 dog pins.",
+   "families": [
+    "F3",
+    "F4"
+   ],
+   "images": [
+    "hero",
+    "underside"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "Each arm squeeze-carries ~10 kg on 6061 tabs bottomed on a 6061 block (rev B; was PETG tabs)",
+    "cause": "Structure no longer limits; the 2F-85 holds ~2× its rated payload while also holding ~180 N squeeze",
+    "effect": "Gripper slip/overload; box tilts or drops",
+    "S": 5,
+    "O": 2,
+    "D": 2,
+    "evidence": "calc: 6061 keys, 4 × M4 through 3 mm 6061 lid brackets (70 mm channel, 10 mm flanges) riveted to the top/bottom walls; 14.7 N·m per key static / 44 N·m at 3 g → ~84 MPa (SF ~3.3), ~1.1 kN per M4 (SF ~5)",
+    "mitigation": "Carry test at 10 kg per arm; limit M5 to ~10 kg if marginal"
+   },
+   {
+    "family": "F4",
+    "mode": "Out-of-plane voxel step under 6 voxels (rev B: every dog pin on a 2 mm sprung carrier landing on its own boss face)",
+    "cause": "Steps beyond the ±1 mm carrier travel, or a carrier sticking in its guide",
+    "effect": "One carrier's dogs not behind its ring; retention margin reduced (hidden)",
+    "S": 3,
+    "O": 1,
+    "D": 3,
+    "evidence": "lattice check (build_boxes_multi): new ±1 mm step cases pass on rev B; rev A left 20 of 22 latches open in both cases",
+    "mitigation": "Spec lattice flatness ≤ ±1 mm; carrier guide in PTFE-lined bush; pull test after install"
+   }
+  ]
+ },
+ {
+  "key": "M6",
+  "redesign": {
+   "change": "Sprung (2 mm) carriers on all 16 dog pins across nine voxels; 6061 keys on lid brackets, the plunger key in a bush in its bracket.",
+   "families": [
+    "F4",
+    "F3"
+   ],
+   "images": [
+    "hero",
+    "detail"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "6061 fixed key and plunger key carry ~10 kg per arm with ~15 N·m (rev B: machined 6061 on 3 mm lid brackets tied to the walls)",
+    "cause": "Key and lid no longer limit; each 2F-85 still holds ~2× its rated payload (form-closed fingertips take it in shape)",
+    "effect": "Finger/drive overload or slip in the gripper itself; box drops or tilts in the grasp",
+    "S": 5,
+    "O": 2,
+    "D": 2,
+    "evidence": "calc: 6061 keys, 4 × M4 through 3 mm 6061 lid brackets (70 mm channel, 10 mm flanges) riveted to the top/bottom walls; 14.7 N·m per key static / 44 N·m at 3 g → ~84 MPa (SF ~3.3), ~1.1 kN per M4 (SF ~5)",
+    "mitigation": "Two-arm carry test at 10 kg per arm (slip, finger deflection, F/T); if marginal, limit M boxes to ~10 kg or add a carry fork tool"
+   },
+   {
+    "family": "F4",
+    "mode": "Out-of-plane voxel step under 9 voxels (rev B: every dog pin on a 2 mm sprung carrier landing on its own boss face)",
+    "cause": "Steps beyond the ±1 mm carrier travel, or a carrier sticking in its guide",
+    "effect": "One carrier's dogs not behind its ring; retention margin reduced (hidden)",
+    "S": 3,
+    "O": 1,
+    "D": 3,
+    "evidence": "lattice check (build_boxes_multi): new ±1 mm step cases pass on rev B; rev A left 14 of 16 latches open in both cases",
+    "mitigation": "Spec lattice flatness ≤ ±1 mm; carrier guide in PTFE-lined bush; pull test after install"
+   }
+  ]
+ }
+]

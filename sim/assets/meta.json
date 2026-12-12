@@ -1,0 +1,2486 @@
+{
+ "pitch": 0.30825,
+ "source_note": "snapshot of out/ (hardware study), read-only",
+ "items": {
+  "C24": {
+   "meshes": [
+    {
+     "file": "C24_panel_0.npz",
+     "group": "panel",
+     "color": [
+      0.082,
+      0.082,
+      0.082
+     ],
+     "tris": 176
+    },
+    {
+     "file": "C24_panel_1.npz",
+     "group": "panel",
+     "color": [
+      0.31,
+      0.639,
+      0.647
+     ],
+     "tris": 572
+    },
+    {
+     "file": "C24_panel_2.npz",
+     "group": "panel",
+     "color": [
+      0.604,
+      0.627,
+      0.651
+     ],
+     "tris": 592
+    },
+    {
+     "file": "C24_panel_3.npz",
+     "group": "panel",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "tris": 48
+    },
+    {
+     "file": "C24_panel_4.npz",
+     "group": "panel",
+     "color": [
+      0.663,
+      0.749,
+      0.839
+     ],
+     "tris": 520
+    },
+    {
+     "file": "C24_panel_5.npz",
+     "group": "panel",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 1780
+    },
+    {
+     "file": "C24_rotor_6.npz",
+     "group": "rotor",
+     "color": [
+      0.604,
+      0.627,
+      0.651
+     ],
+     "tris": 284
+    },
+    {
+     "file": "C24_rotor_7.npz",
+     "group": "rotor",
+     "color": [
+      0.941,
+      0.627,
+      0.188
+     ],
+     "tris": 908
+    }
+   ],
+   "grasp": [
+    [
+     0.0,
+     0.0,
+     0.0195
+    ]
+   ],
+   "twist_deg": 90.0,
+   "kind": "panel",
+   "bbox": [
+    [
+     -0.151125,
+     -0.15112500000000006,
+     -0.018000000000000273
+    ],
+    [
+     0.151125,
+     0.15112500000000006,
+     0.025
+    ]
+   ],
+   "mass_kg": 0.613,
+   "sites": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "cell0": [
+    -0.154125,
+    0.0
+   ],
+   "seam": true,
+   "title": "C24 \u00b7 Seam-centred twin bore cams",
+   "tagline": "Centre the panel on a voxel seam: one 90\u00b0 twist locks cams in both seam bosses and ties the two voxels together.",
+   "install": [
+    "Grasp the rotating handle (open angle, detent).",
+    "Approach the seam; the two pins self-locate in the seam bosses.",
+    "Seat (~0 N) and rotate A7 +90\u00b0: the gears turn both cams; torque rise + detent = locked.",
+    "Release and retract."
+   ],
+   "remove": [
+    "Grasp, rotate \u221290\u00b0 (dogs drawn in), lift straight off (~0 N)."
+   ],
+   "arms": "1",
+   "mass_g": 613
+  },
+  "C19": {
+   "meshes": [
+    {
+     "file": "C19_panel_0.npz",
+     "group": "panel",
+     "color": [
+      0.082,
+      0.082,
+      0.082
+     ],
+     "tris": 176
+    },
+    {
+     "file": "C19_panel_1.npz",
+     "group": "panel",
+     "color": [
+      0.31,
+      0.639,
+      0.647
+     ],
+     "tris": 2336
+    },
+    {
+     "file": "C19_panel_2.npz",
+     "group": "panel",
+     "color": [
+      0.333,
+      0.345,
+      0.369
+     ],
+     "tris": 1120
+    },
+    {
+     "file": "C19_panel_3.npz",
+     "group": "panel",
+     "color": [
+      0.604,
+      0.627,
+      0.651
+     ],
+     "tris": 1248
+    },
+    {
+     "file": "C19_panel_4.npz",
+     "group": "panel",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "tris": 96
+    },
+    {
+     "file": "C19_panel_5.npz",
+     "group": "panel",
+     "color": [
+      0.663,
+      0.749,
+      0.839
+     ],
+     "tris": 2064
+    },
+    {
+     "file": "C19_panel_6.npz",
+     "group": "panel",
+     "color": [
+      0.69,
+      0.553,
+      0.341
+     ],
+     "tris": 288
+    },
+    {
+     "file": "C19_panel_7.npz",
+     "group": "panel",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 3060
+    },
+    {
+     "file": "C19_rotor_8.npz",
+     "group": "rotor",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 1004
+    },
+    {
+     "file": "C19_rotor_9.npz",
+     "group": "rotor",
+     "color": [
+      0.941,
+      0.627,
+      0.188
+     ],
+     "tris": 908
+    }
+   ],
+   "grasp": [
+    [
+     0.0,
+     0.0,
+     0.023
+    ]
+   ],
+   "twist_deg": 90.0,
+   "kind": "panel",
+   "bbox": [
+    [
+     -0.152118989873211,
+     -0.15211898987321149,
+     -0.018000000000000748
+    ],
+    [
+     0.1521189898732215,
+     0.15211898987322098,
+     0.0285
+    ]
+   ],
+   "mass_kg": 0.69,
+   "sites": [
+    [
+     0,
+     0
+    ]
+   ],
+   "cell0": [
+    0.0,
+    0.0
+   ],
+   "seam": false,
+   "title": "C19 \u00b7 Linked quarter-turn bore cams",
+   "tagline": "Seat the panel, twist the wrist 90\u00b0: four cam pins throw steel dogs behind the bosses. Twist back to remove.",
+   "install": [
+    "Grasp the rotating handle (open angle, held by a detent).",
+    "Approach; the datum and diamond pins locate the panel; the relieved pins float in their bores.",
+    "Seat (~0 N).",
+    "Rotate joint A7 +90\u00b0 under light seat force; torque rise + detent click = locked.",
+    "Release and retract. The crank angles are visible to the D415 as a lock indicator."
+   ],
+   "remove": [
+    "Grasp the handle, rotate \u221290\u00b0 (dogs are driven in), lift straight off with ~0 N."
+   ],
+   "arms": "1",
+   "mass_g": 690
+  },
+  "B3": {
+   "meshes": [
+    {
+     "file": "B3_box_0.npz",
+     "group": "box",
+     "color": [
+      0.082,
+      0.082,
+      0.082
+     ],
+     "tris": 176
+    },
+    {
+     "file": "B3_box_1.npz",
+     "group": "box",
+     "color": [
+      0.169,
+      0.169,
+      0.169
+     ],
+     "tris": 204
+    },
+    {
+     "file": "B3_box_2.npz",
+     "group": "box",
+     "color": [
+      0.31,
+      0.639,
+      0.647
+     ],
+     "tris": 2336
+    },
+    {
+     "file": "B3_box_3.npz",
+     "group": "box",
+     "color": [
+      0.353,
+      0.353,
+      0.353
+     ],
+     "tris": 172
+    },
+    {
+     "file": "B3_box_4.npz",
+     "group": "box",
+     "color": [
+      0.541,
+      0.353,
+      0.169
+     ],
+     "tris": 292
+    },
+    {
+     "file": "B3_box_5.npz",
+     "group": "box",
+     "color": [
+      0.557,
+      0.604,
+      0.651
+     ],
+     "tris": 60
+    },
+    {
+     "file": "B3_box_6.npz",
+     "group": "box",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "tris": 24
+    },
+    {
+     "file": "B3_box_7.npz",
+     "group": "box",
+     "color": [
+      0.624,
+      0.69,
+      0.761
+     ],
+     "tris": 44
+    },
+    {
+     "file": "B3_box_8.npz",
+     "group": "box",
+     "color": [
+      0.663,
+      0.749,
+      0.839
+     ],
+     "tris": 1620
+    },
+    {
+     "file": "B3_box_9.npz",
+     "group": "box",
+     "color": [
+      0.718,
+      0.776,
+      0.839
+     ],
+     "tris": 28
+    },
+    {
+     "file": "B3_box_10.npz",
+     "group": "box",
+     "color": [
+      0.753,
+      0.224,
+      0.169
+     ],
+     "tris": 128
+    },
+    {
+     "file": "B3_box_11.npz",
+     "group": "box",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 2576
+    },
+    {
+     "file": "B3_box_12.npz",
+     "group": "box",
+     "color": [
+      0.851,
+      0.549,
+      0.227
+     ],
+     "tris": 908
+    }
+   ],
+   "grasp": [
+    [
+     0.0,
+     0.0,
+     0.302
+    ]
+   ],
+   "mass_kg": 5.0,
+   "kind": "box1",
+   "sites": [
+    [
+     0,
+     0
+    ]
+   ],
+   "bbox": [
+    [
+     -0.15112500000000004,
+     -0.15112500000000006,
+     -0.018000000000000748
+    ],
+    [
+     0.151125,
+     0.15112500000000006,
+     0.308
+    ]
+   ],
+   "cell0": [
+    0.0,
+    0.0
+   ],
+   "title": "B3 \u00b7 Push-in dogs, SMA release",
+   "tagline": "Push the box onto the wall: eight bevelled dogs click behind the bosses. Grasp + 1 s pulse releases. The whole interior is payload.",
+   "install": [
+    "Grasp the front key; approach the wall; the pins self-locate in the bores.",
+    "Push horizontally to seat (~40 N) while holding the box's weight: eight clicks.",
+    "Release and retract."
+   ],
+   "remove": [
+    "Grasp the front key (contacts meet the pads), ~2 A for 1 s: the SMA wires retract the dogs.",
+    "Pull straight off (~0 N on the voxel); current off.",
+    "Backup (no current): grip the override pull key, pull 12 mm along +Y (dogs in), hold with the second arm or regrasp the front key and pull off."
+   ],
+   "arms": "1",
+   "mass_g": 2667
+  },
+  "M1": {
+   "meshes": [
+    {
+     "file": "M1_box_0.npz",
+     "group": "box",
+     "color": [
+      0.082,
+      0.082,
+      0.082
+     ],
+     "tris": 528
+    },
+    {
+     "file": "M1_box_1.npz",
+     "group": "box",
+     "color": [
+      0.169,
+      0.169,
+      0.169
+     ],
+     "tris": 1176
+    },
+    {
+     "file": "M1_box_2.npz",
+     "group": "box",
+     "color": [
+      0.231,
+      0.29,
+      0.349
+     ],
+     "tris": 72
+    },
+    {
+     "file": "M1_box_3.npz",
+     "group": "box",
+     "color": [
+      0.31,
+      0.639,
+      0.647
+     ],
+     "tris": 14194
+    },
+    {
+     "file": "M1_box_4.npz",
+     "group": "box",
+     "color": [
+      0.353,
+      0.353,
+      0.353
+     ],
+     "tris": 1056
+    },
+    {
+     "file": "M1_box_5.npz",
+     "group": "box",
+     "color": [
+      0.42,
+      0.435,
+      0.459
+     ],
+     "tris": 6336
+    },
+    {
+     "file": "M1_box_6.npz",
+     "group": "box",
+     "color": [
+      0.42,
+      0.486,
+      0.549
+     ],
+     "tris": 48
+    },
+    {
+     "file": "M1_box_7.npz",
+     "group": "box",
+     "color": [
+      0.498,
+      0.549,
+      0.6
+     ],
+     "tris": 192
+    },
+    {
+     "file": "M1_box_8.npz",
+     "group": "box",
+     "color": [
+      0.557,
+      0.604,
+      0.651
+     ],
+     "tris": 344
+    },
+    {
+     "file": "M1_box_9.npz",
+     "group": "box",
+     "color": [
+      0.561,
+      0.639,
+      0.722
+     ],
+     "tris": 3564
+    },
+    {
+     "file": "M1_box_10.npz",
+     "group": "box",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "tris": 704
+    },
+    {
+     "file": "M1_box_11.npz",
+     "group": "box",
+     "color": [
+      0.639,
+      0.361,
+      0.165
+     ],
+     "tris": 24
+    },
+    {
+     "file": "M1_box_12.npz",
+     "group": "box",
+     "color": [
+      0.725,
+      0.78,
+      0.839
+     ],
+     "tris": 28
+    },
+    {
+     "file": "M1_box_13.npz",
+     "group": "box",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 8416
+    },
+    {
+     "file": "M1_box_14.npz",
+     "group": "box",
+     "color": [
+      0.812,
+      0.847,
+      0.875
+     ],
+     "tris": 12
+    },
+    {
+     "file": "M1_box_15.npz",
+     "group": "box",
+     "color": [
+      0.831,
+      0.686,
+      0.216
+     ],
+     "tris": 48
+    },
+    {
+     "file": "M1_box_16.npz",
+     "group": "box",
+     "color": [
+      0.851,
+      0.549,
+      0.227
+     ],
+     "tris": 5448
+    }
+   ],
+   "grasp": [
+    [
+     0.154125,
+     -0.30825,
+     0.3075
+    ],
+    [
+     0.154125,
+     0.30825,
+     0.3075
+    ]
+   ],
+   "handles": [
+    "Grasp handle 1 (front lid, contact pads)",
+    "Grasp handle 2 (front lid, contact pads)"
+   ],
+   "mass_kg": 20.0,
+   "kind": "boxN",
+   "sites": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "cell0": [
+    0.0,
+    -0.30825
+   ],
+   "bbox": [
+    [
+     -0.151125,
+     -0.459375,
+     -0.02060000000000032
+    ],
+    [
+     0.459375,
+     0.459375,
+     0.313
+    ]
+   ],
+   "action": "push",
+   "title": "M1 \u00b7 Back-plate modules (push-in, SMA)",
+   "tagline": "Six identical back-plate modules click into all six faces when the box is pushed on; a 1 s pulse through the two handles releases them.",
+   "install": [
+    "Both arms carry the box by its two front-lid handles (one over each side column).",
+    "Coordinated approach; the datum module's round and diamond pins find the bottom-centre voxel.",
+    "Push ~300 N (22 dog pins \u00d7 ~10 N + 20 carrier springs \u00d7 ~4 N): every module clicks.",
+    "Release and retract; the D415 checks the three lid tags."
+   ],
+   "remove": [
+    "Both arms grasp (fingertip contacts meet the pads), ~2 A for 1 s: all six modules retract their dogs.",
+    "Coordinated lift straight off (~0 N on the voxels).",
+    "Backup (no current, or a module that did not fire): one arm pulls that module's override key 12 mm (a detent holds it out), then both arms regrasp the carry keys and lift."
+   ],
+   "arms": "2 (coordinated)",
+   "mass_g": 19061
+  },
+  "R2-RD": {
+   "meshes": [
+    {
+     "file": "R2-RD_drvA_0.npz",
+     "group": "drvA",
+     "color": [
+      0.604,
+      0.627,
+      0.651
+     ],
+     "tris": 256
+    },
+    {
+     "file": "R2-RD_drvA_1.npz",
+     "group": "drvA",
+     "color": [
+      0.902,
+      0.494,
+      0.133
+     ],
+     "tris": 908
+    },
+    {
+     "file": "R2-RD_drvB_2.npz",
+     "group": "drvB",
+     "color": [
+      0.604,
+      0.627,
+      0.651
+     ],
+     "tris": 256
+    },
+    {
+     "file": "R2-RD_drvB_3.npz",
+     "group": "drvB",
+     "color": [
+      0.902,
+      0.494,
+      0.133
+     ],
+     "tris": 908
+    },
+    {
+     "file": "R2-RD_panel_4.npz",
+     "group": "panel",
+     "color": [
+      0.082,
+      0.082,
+      0.082
+     ],
+     "tris": 176
+    },
+    {
+     "file": "R2-RD_panel_5.npz",
+     "group": "panel",
+     "color": [
+      0.18,
+      0.545,
+      0.341
+     ],
+     "tris": 344
+    },
+    {
+     "file": "R2-RD_panel_6.npz",
+     "group": "panel",
+     "color": [
+      0.31,
+      0.639,
+      0.647
+     ],
+     "tris": 1152
+    },
+    {
+     "file": "R2-RD_panel_7.npz",
+     "group": "panel",
+     "color": [
+      0.333,
+      0.345,
+      0.369
+     ],
+     "tris": 1152
+    },
+    {
+     "file": "R2-RD_panel_8.npz",
+     "group": "panel",
+     "color": [
+      0.427,
+      0.478,
+      0.529
+     ],
+     "tris": 1680
+    },
+    {
+     "file": "R2-RD_panel_9.npz",
+     "group": "panel",
+     "color": [
+      0.498,
+      0.549,
+      0.6
+     ],
+     "tris": 1504
+    },
+    {
+     "file": "R2-RD_panel_10.npz",
+     "group": "panel",
+     "color": [
+      0.604,
+      0.627,
+      0.651
+     ],
+     "tris": 672
+    },
+    {
+     "file": "R2-RD_panel_11.npz",
+     "group": "panel",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "tris": 96
+    },
+    {
+     "file": "R2-RD_panel_12.npz",
+     "group": "panel",
+     "color": [
+      0.663,
+      0.749,
+      0.839
+     ],
+     "tris": 28
+    },
+    {
+     "file": "R2-RD_panel_13.npz",
+     "group": "panel",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 4180
+    },
+    {
+     "file": "R2-RD_panel_14.npz",
+     "group": "panel",
+     "color": [
+      0.941,
+      0.627,
+      0.188
+     ],
+     "tris": 1816
+    }
+   ],
+   "kind": "rpanel",
+   "grasps": [
+    {
+     "role": "hold",
+     "p": [
+      -0.12230519484660536,
+      0.12230519484660536,
+      0.0155
+     ],
+     "yaw": 225.0
+    },
+    {
+     "role": "drive",
+     "p": [
+      0.13291179656440358,
+      0.13291179656440358,
+      0.017
+     ],
+     "yaw": 90.0,
+     "turn": 90.0,
+     "body": "drvA"
+    },
+    {
+     "role": "drive",
+     "p": [
+      -0.13291179656440358,
+      -0.13291179656440358,
+      0.017
+     ],
+     "yaw": 270.0,
+     "turn": 90.0,
+     "body": "drvB"
+    }
+   ],
+   "action": "drive",
+   "arms_n": 2,
+   "tab": null,
+   "bodies": [
+    "panel",
+    "drvA",
+    "drvB"
+   ],
+   "bbox": [
+    [
+     -0.151125,
+     -0.151125,
+     -0.05000000000000002
+    ],
+    [
+     0.151125,
+     0.151125,
+     0.0202
+    ]
+   ],
+   "sites": [
+    [
+     0,
+     0
+    ]
+   ],
+   "cell0": [
+    0.0,
+    0.0
+   ],
+   "title": "R2-RD \u00b7 Hold + turn bore cams, flat face",
+   "tagline": "Arm 1 holds a corner key; arm 2 turns two flush corner keys, each locking the two cams beside its corner.",
+   "install": [
+    "Arm 1 carries the panel by the lower-left corner key.",
+    "Approach coarsely; the petals steer it in, the pins locate it, seat (~0 N).",
+    "Arm 2 turns the upper-left drive key 90\u00b0 (cams 1 and 2), then the lower-right one (cams 3 and 4).",
+    "Both arms release."
+   ],
+   "remove": [
+    "Arm 1 holds a corner key; arm 2 turns both drive keys back; arm 1 lifts off (~0 N)."
+   ],
+   "arms": "2",
+   "mass_g": 955,
+   "score": 4.5,
+   "grasp": [
+    [
+     -0.12230519484660536,
+     0.12230519484660536,
+     0.0155
+    ]
+   ]
+  },
+  "R2-RD@L": {
+   "meshes": [
+    {
+     "file": "R2-RD_L_panel_0.npz",
+     "group": "panel",
+     "color": [
+      0.082,
+      0.082,
+      0.082
+     ],
+     "tris": 176
+    },
+    {
+     "file": "R2-RD_L_panel_1.npz",
+     "group": "panel",
+     "color": [
+      0.18,
+      0.545,
+      0.341
+     ],
+     "tris": 344
+    },
+    {
+     "file": "R2-RD_L_panel_2.npz",
+     "group": "panel",
+     "color": [
+      0.31,
+      0.639,
+      0.647
+     ],
+     "tris": 1152
+    },
+    {
+     "file": "R2-RD_L_panel_3.npz",
+     "group": "panel",
+     "color": [
+      0.333,
+      0.345,
+      0.369
+     ],
+     "tris": 1152
+    },
+    {
+     "file": "R2-RD_L_panel_4.npz",
+     "group": "panel",
+     "color": [
+      0.427,
+      0.478,
+      0.529
+     ],
+     "tris": 1680
+    },
+    {
+     "file": "R2-RD_L_panel_5.npz",
+     "group": "panel",
+     "color": [
+      0.498,
+      0.549,
+      0.6
+     ],
+     "tris": 1504
+    },
+    {
+     "file": "R2-RD_L_panel_6.npz",
+     "group": "panel",
+     "color": [
+      0.604,
+      0.627,
+      0.651
+     ],
+     "tris": 1184
+    },
+    {
+     "file": "R2-RD_L_panel_7.npz",
+     "group": "panel",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "tris": 96
+    },
+    {
+     "file": "R2-RD_L_panel_8.npz",
+     "group": "panel",
+     "color": [
+      0.663,
+      0.749,
+      0.839
+     ],
+     "tris": 28
+    },
+    {
+     "file": "R2-RD_L_panel_9.npz",
+     "group": "panel",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 4180
+    },
+    {
+     "file": "R2-RD_L_panel_10.npz",
+     "group": "panel",
+     "color": [
+      0.902,
+      0.494,
+      0.133
+     ],
+     "tris": 1816
+    },
+    {
+     "file": "R2-RD_L_panel_11.npz",
+     "group": "panel",
+     "color": [
+      0.941,
+      0.627,
+      0.188
+     ],
+     "tris": 1816
+    }
+   ],
+   "kind": "rpanel_locked",
+   "sites": [
+    [
+     0,
+     0
+    ]
+   ],
+   "cell0": [
+    0.0,
+    0.0
+   ],
+   "bbox": [
+    [
+     -0.151125,
+     -0.151125,
+     -0.05000000000000002
+    ],
+    [
+     0.151125,
+     0.151125,
+     0.0202
+    ]
+   ],
+   "title": "R2-RD \u00b7 Hold + turn bore cams, flat face"
+  },
+  "R3-RD": {
+   "meshes": [
+    {
+     "file": "R3-RD_panel_0.npz",
+     "group": "panel",
+     "color": [
+      0.082,
+      0.082,
+      0.082
+     ],
+     "tris": 176
+    },
+    {
+     "file": "R3-RD_panel_1.npz",
+     "group": "panel",
+     "color": [
+      0.169,
+      0.169,
+      0.169
+     ],
+     "tris": 770
+    },
+    {
+     "file": "R3-RD_panel_2.npz",
+     "group": "panel",
+     "color": [
+      0.18,
+      0.545,
+      0.341
+     ],
+     "tris": 344
+    },
+    {
+     "file": "R3-RD_panel_3.npz",
+     "group": "panel",
+     "color": [
+      0.31,
+      0.639,
+      0.647
+     ],
+     "tris": 1164
+    },
+    {
+     "file": "R3-RD_panel_4.npz",
+     "group": "panel",
+     "color": [
+      0.427,
+      0.478,
+      0.529
+     ],
+     "tris": 2240
+    },
+    {
+     "file": "R3-RD_panel_5.npz",
+     "group": "panel",
+     "color": [
+      0.498,
+      0.549,
+      0.6
+     ],
+     "tris": 1472
+    },
+    {
+     "file": "R3-RD_panel_6.npz",
+     "group": "panel",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "tris": 936
+    },
+    {
+     "file": "R3-RD_panel_7.npz",
+     "group": "panel",
+     "color": [
+      0.663,
+      0.749,
+      0.839
+     ],
+     "tris": 28
+    },
+    {
+     "file": "R3-RD_panel_8.npz",
+     "group": "panel",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 2004
+    },
+    {
+     "file": "R3-RD_panel_9.npz",
+     "group": "panel",
+     "color": [
+      0.941,
+      0.627,
+      0.188
+     ],
+     "tris": 908
+    },
+    {
+     "file": "R3-RD_tabL_10.npz",
+     "group": "tabL",
+     "color": [
+      0.902,
+      0.494,
+      0.133
+     ],
+     "tris": 460
+    },
+    {
+     "file": "R3-RD_tabR_11.npz",
+     "group": "tabR",
+     "color": [
+      0.902,
+      0.494,
+      0.133
+     ],
+     "tris": 460
+    }
+   ],
+   "kind": "rpanel",
+   "grasps": [
+    {
+     "role": "hold",
+     "p": [
+      0.12230519484660536,
+      0.12230519484660536,
+      0.017
+     ],
+     "yaw": 135.0
+    }
+   ],
+   "action": "squeeze",
+   "arms_n": 1,
+   "tab": {
+    "axis_yaw": 135.0,
+    "travel": 0.006,
+    "jaw0": 0.024
+   },
+   "bodies": [
+    "panel",
+    "tabR",
+    "tabL"
+   ],
+   "bbox": [
+    [
+     -0.151125,
+     -0.151125,
+     -0.05000000000000002
+    ],
+    [
+     0.151125,
+     0.151125,
+     0.0202
+    ]
+   ],
+   "sites": [
+    [
+     0,
+     0
+    ]
+   ],
+   "cell0": [
+    0.0,
+    0.0
+   ],
+   "title": "R3-RD \u00b7 Squeeze-release bore pins, flat face",
+   "tagline": "R3's tabs moved flush into a corner pocket: one arm squeezes the corner, places, releases.",
+   "install": [
+    "Grasp the corner tabs (dogs retract).",
+    "Approach coarsely; the petals steer it in, the pins locate it, seat (~0 N).",
+    "Open the gripper: the dogs spring out.",
+    "Retract."
+   ],
+   "remove": [
+    "Grasp the corner tabs (dogs retract), lift straight off (~0 N)."
+   ],
+   "arms": "1 (2 for heavy panels)",
+   "mass_g": 916,
+   "score": 4.35,
+   "grasp": [
+    [
+     0.12230519484660536,
+     0.12230519484660536,
+     0.017
+    ]
+   ]
+  },
+  "R3-RD@L": {
+   "meshes": [
+    {
+     "file": "R3-RD_L_panel_0.npz",
+     "group": "panel",
+     "color": [
+      0.082,
+      0.082,
+      0.082
+     ],
+     "tris": 176
+    },
+    {
+     "file": "R3-RD_L_panel_1.npz",
+     "group": "panel",
+     "color": [
+      0.169,
+      0.169,
+      0.169
+     ],
+     "tris": 770
+    },
+    {
+     "file": "R3-RD_L_panel_2.npz",
+     "group": "panel",
+     "color": [
+      0.18,
+      0.545,
+      0.341
+     ],
+     "tris": 344
+    },
+    {
+     "file": "R3-RD_L_panel_3.npz",
+     "group": "panel",
+     "color": [
+      0.31,
+      0.639,
+      0.647
+     ],
+     "tris": 1164
+    },
+    {
+     "file": "R3-RD_L_panel_4.npz",
+     "group": "panel",
+     "color": [
+      0.427,
+      0.478,
+      0.529
+     ],
+     "tris": 2240
+    },
+    {
+     "file": "R3-RD_L_panel_5.npz",
+     "group": "panel",
+     "color": [
+      0.498,
+      0.549,
+      0.6
+     ],
+     "tris": 1472
+    },
+    {
+     "file": "R3-RD_L_panel_6.npz",
+     "group": "panel",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "tris": 936
+    },
+    {
+     "file": "R3-RD_L_panel_7.npz",
+     "group": "panel",
+     "color": [
+      0.663,
+      0.749,
+      0.839
+     ],
+     "tris": 28
+    },
+    {
+     "file": "R3-RD_L_panel_8.npz",
+     "group": "panel",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 2004
+    },
+    {
+     "file": "R3-RD_L_panel_9.npz",
+     "group": "panel",
+     "color": [
+      0.902,
+      0.494,
+      0.133
+     ],
+     "tris": 920
+    },
+    {
+     "file": "R3-RD_L_panel_10.npz",
+     "group": "panel",
+     "color": [
+      0.941,
+      0.627,
+      0.188
+     ],
+     "tris": 908
+    }
+   ],
+   "kind": "rpanel_locked",
+   "sites": [
+    [
+     0,
+     0
+    ]
+   ],
+   "cell0": [
+    0.0,
+    0.0
+   ],
+   "bbox": [
+    [
+     -0.151125,
+     -0.151125,
+     -0.05000000000000002
+    ],
+    [
+     0.151125,
+     0.151125,
+     0.0202
+    ]
+   ],
+   "title": "R3-RD \u00b7 Squeeze-release bore pins, flat face"
+  },
+  "R1-RD": {
+   "meshes": [
+    {
+     "file": "R1-RD_drvA_0.npz",
+     "group": "drvA",
+     "color": [
+      0.604,
+      0.627,
+      0.651
+     ],
+     "tris": 268
+    },
+    {
+     "file": "R1-RD_drvA_1.npz",
+     "group": "drvA",
+     "color": [
+      0.902,
+      0.494,
+      0.133
+     ],
+     "tris": 908
+    },
+    {
+     "file": "R1-RD_panel_2.npz",
+     "group": "panel",
+     "color": [
+      0.082,
+      0.082,
+      0.082
+     ],
+     "tris": 176
+    },
+    {
+     "file": "R1-RD_panel_3.npz",
+     "group": "panel",
+     "color": [
+      0.18,
+      0.545,
+      0.341
+     ],
+     "tris": 344
+    },
+    {
+     "file": "R1-RD_panel_4.npz",
+     "group": "panel",
+     "color": [
+      0.31,
+      0.639,
+      0.647
+     ],
+     "tris": 1152
+    },
+    {
+     "file": "R1-RD_panel_5.npz",
+     "group": "panel",
+     "color": [
+      0.333,
+      0.345,
+      0.369
+     ],
+     "tris": 280
+    },
+    {
+     "file": "R1-RD_panel_6.npz",
+     "group": "panel",
+     "color": [
+      0.427,
+      0.478,
+      0.529
+     ],
+     "tris": 2240
+    },
+    {
+     "file": "R1-RD_panel_7.npz",
+     "group": "panel",
+     "color": [
+      0.498,
+      0.549,
+      0.6
+     ],
+     "tris": 1472
+    },
+    {
+     "file": "R1-RD_panel_8.npz",
+     "group": "panel",
+     "color": [
+      0.604,
+      0.627,
+      0.651
+     ],
+     "tris": 1248
+    },
+    {
+     "file": "R1-RD_panel_9.npz",
+     "group": "panel",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "tris": 96
+    },
+    {
+     "file": "R1-RD_panel_10.npz",
+     "group": "panel",
+     "color": [
+      0.663,
+      0.749,
+      0.839
+     ],
+     "tris": 28
+    },
+    {
+     "file": "R1-RD_panel_11.npz",
+     "group": "panel",
+     "color": [
+      0.69,
+      0.553,
+      0.341
+     ],
+     "tris": 288
+    },
+    {
+     "file": "R1-RD_panel_12.npz",
+     "group": "panel",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 4572
+    },
+    {
+     "file": "R1-RD_panel_13.npz",
+     "group": "panel",
+     "color": [
+      0.941,
+      0.627,
+      0.188
+     ],
+     "tris": 908
+    }
+   ],
+   "kind": "rpanel",
+   "grasps": [
+    {
+     "role": "hold",
+     "p": [
+      -0.12230519484660536,
+      -0.12230519484660536,
+      0.0155
+     ],
+     "yaw": 315.0
+    },
+    {
+     "role": "drive",
+     "p": [
+      0.13291179656440358,
+      0.13291179656440358,
+      0.017
+     ],
+     "yaw": 90.0,
+     "turn": 90.0,
+     "body": "drvA"
+    }
+   ],
+   "action": "drive",
+   "arms_n": 2,
+   "tab": null,
+   "bodies": [
+    "panel",
+    "drvA"
+   ],
+   "bbox": [
+    [
+     -0.152118989873211,
+     -0.15211898987321149,
+     -0.05000000000000002
+    ],
+    [
+     0.1521189898732215,
+     0.1529117965644,
+     0.0202
+    ]
+   ],
+   "sites": [
+    [
+     0,
+     0
+    ]
+   ],
+   "cell0": [
+    0.0,
+    0.0
+   ],
+   "title": "R1-RD \u00b7 Hub-twist bore cams, flat face",
+   "tagline": "R1's linkage, driven from a corner pocket: arm 1 holds one corner key, arm 2 twists a drive key in the opposite corner.",
+   "install": [
+    "Arm 1 carries the panel by the lower-right corner key (fingertips in the corner pocket).",
+    "Approach coarsely; the petals steer the panel in, the pins locate it, seat (~0 N).",
+    "Arm 2 grips the flush drive key in the upper-left pocket and turns it 90\u00b0: all four cams lock.",
+    "Both arms release."
+   ],
+   "remove": [
+    "Arm 1 holds the corner key; arm 2 turns the drive key back 90\u00b0; arm 1 lifts off (~0 N)."
+   ],
+   "arms": "2",
+   "mass_g": 1009,
+   "score": 4.2,
+   "grasp": [
+    [
+     -0.12230519484660536,
+     -0.12230519484660536,
+     0.0155
+    ]
+   ]
+  },
+  "R1-RD@L": {
+   "meshes": [
+    {
+     "file": "R1-RD_L_panel_0.npz",
+     "group": "panel",
+     "color": [
+      0.082,
+      0.082,
+      0.082
+     ],
+     "tris": 176
+    },
+    {
+     "file": "R1-RD_L_panel_1.npz",
+     "group": "panel",
+     "color": [
+      0.18,
+      0.545,
+      0.341
+     ],
+     "tris": 344
+    },
+    {
+     "file": "R1-RD_L_panel_2.npz",
+     "group": "panel",
+     "color": [
+      0.31,
+      0.639,
+      0.647
+     ],
+     "tris": 1152
+    },
+    {
+     "file": "R1-RD_L_panel_3.npz",
+     "group": "panel",
+     "color": [
+      0.333,
+      0.345,
+      0.369
+     ],
+     "tris": 280
+    },
+    {
+     "file": "R1-RD_L_panel_4.npz",
+     "group": "panel",
+     "color": [
+      0.427,
+      0.478,
+      0.529
+     ],
+     "tris": 2240
+    },
+    {
+     "file": "R1-RD_L_panel_5.npz",
+     "group": "panel",
+     "color": [
+      0.498,
+      0.549,
+      0.6
+     ],
+     "tris": 1472
+    },
+    {
+     "file": "R1-RD_L_panel_6.npz",
+     "group": "panel",
+     "color": [
+      0.604,
+      0.627,
+      0.651
+     ],
+     "tris": 1516
+    },
+    {
+     "file": "R1-RD_L_panel_7.npz",
+     "group": "panel",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "tris": 96
+    },
+    {
+     "file": "R1-RD_L_panel_8.npz",
+     "group": "panel",
+     "color": [
+      0.663,
+      0.749,
+      0.839
+     ],
+     "tris": 28
+    },
+    {
+     "file": "R1-RD_L_panel_9.npz",
+     "group": "panel",
+     "color": [
+      0.69,
+      0.553,
+      0.341
+     ],
+     "tris": 288
+    },
+    {
+     "file": "R1-RD_L_panel_10.npz",
+     "group": "panel",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 4572
+    },
+    {
+     "file": "R1-RD_L_panel_11.npz",
+     "group": "panel",
+     "color": [
+      0.902,
+      0.494,
+      0.133
+     ],
+     "tris": 908
+    },
+    {
+     "file": "R1-RD_L_panel_12.npz",
+     "group": "panel",
+     "color": [
+      0.941,
+      0.627,
+      0.188
+     ],
+     "tris": 908
+    }
+   ],
+   "kind": "rpanel_locked",
+   "sites": [
+    [
+     0,
+     0
+    ]
+   ],
+   "cell0": [
+    0.0,
+    0.0
+   ],
+   "bbox": [
+    [
+     -0.152118989873211,
+     -0.15211898987321149,
+     -0.05000000000000002
+    ],
+    [
+     0.1521189898732215,
+     0.1529117965644,
+     0.0202
+    ]
+   ],
+   "title": "R1-RD \u00b7 Hub-twist bore cams, flat face"
+  },
+  "R3": {
+   "meshes": [
+    {
+     "file": "R3_panel_0.npz",
+     "group": "panel",
+     "color": [
+      0.082,
+      0.082,
+      0.082
+     ],
+     "tris": 176
+    },
+    {
+     "file": "R3_panel_1.npz",
+     "group": "panel",
+     "color": [
+      0.169,
+      0.169,
+      0.169
+     ],
+     "tris": 778
+    },
+    {
+     "file": "R3_panel_2.npz",
+     "group": "panel",
+     "color": [
+      0.18,
+      0.545,
+      0.341
+     ],
+     "tris": 344
+    },
+    {
+     "file": "R3_panel_3.npz",
+     "group": "panel",
+     "color": [
+      0.31,
+      0.639,
+      0.647
+     ],
+     "tris": 1164
+    },
+    {
+     "file": "R3_panel_4.npz",
+     "group": "panel",
+     "color": [
+      0.427,
+      0.478,
+      0.529
+     ],
+     "tris": 2240
+    },
+    {
+     "file": "R3_panel_5.npz",
+     "group": "panel",
+     "color": [
+      0.498,
+      0.549,
+      0.6
+     ],
+     "tris": 1488
+    },
+    {
+     "file": "R3_panel_6.npz",
+     "group": "panel",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "tris": 936
+    },
+    {
+     "file": "R3_panel_7.npz",
+     "group": "panel",
+     "color": [
+      0.663,
+      0.749,
+      0.839
+     ],
+     "tris": 308
+    },
+    {
+     "file": "R3_panel_8.npz",
+     "group": "panel",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 2004
+    },
+    {
+     "file": "R3_tabL_9.npz",
+     "group": "tabL",
+     "color": [
+      0.902,
+      0.494,
+      0.133
+     ],
+     "tris": 460
+    },
+    {
+     "file": "R3_tabR_10.npz",
+     "group": "tabR",
+     "color": [
+      0.902,
+      0.494,
+      0.133
+     ],
+     "tris": 460
+    }
+   ],
+   "kind": "rpanel",
+   "grasps": [
+    {
+     "role": "hold",
+     "p": [
+      0.0,
+      0.0,
+      0.0275
+     ],
+     "yaw": 0.0
+    }
+   ],
+   "action": "squeeze",
+   "arms_n": 1,
+   "tab": {
+    "axis_yaw": 0.0,
+    "travel": 0.006,
+    "jaw0": 0.024
+   },
+   "bodies": [
+    "panel",
+    "tabR",
+    "tabL"
+   ],
+   "bbox": [
+    [
+     -0.151125,
+     -0.151125,
+     -0.05000000000000002
+    ],
+    [
+     0.151125,
+     0.151125,
+     0.033
+    ]
+   ],
+   "sites": [
+    [
+     0,
+     0
+    ]
+   ],
+   "cell0": [
+    0.0,
+    0.0
+   ],
+   "title": "R3 \u00b7 Squeeze-release bore pins",
+   "tagline": "C15 in the Soll-E frame: closing the gripper on two tabs pulls the dogs in; opening it locks the panel.",
+   "install": [
+    "Grasp the two tabs (closing to 24 mm retracts all eight dogs).",
+    "Approach coarsely; the petals steer it in, the pins locate it, seat (~0 N).",
+    "Open the gripper: the dogs spring out behind the boss ends.",
+    "Retract; tab gap = locked."
+   ],
+   "remove": [
+    "Grasp the tabs (dogs retract), lift straight off (~0 N)."
+   ],
+   "arms": "1",
+   "mass_g": 1004,
+   "score": 4.2,
+   "grasp": [
+    [
+     0.0,
+     0.0,
+     0.0275
+    ]
+   ]
+  },
+  "R3@L": {
+   "meshes": [
+    {
+     "file": "R3_L_panel_0.npz",
+     "group": "panel",
+     "color": [
+      0.082,
+      0.082,
+      0.082
+     ],
+     "tris": 176
+    },
+    {
+     "file": "R3_L_panel_1.npz",
+     "group": "panel",
+     "color": [
+      0.169,
+      0.169,
+      0.169
+     ],
+     "tris": 778
+    },
+    {
+     "file": "R3_L_panel_2.npz",
+     "group": "panel",
+     "color": [
+      0.18,
+      0.545,
+      0.341
+     ],
+     "tris": 344
+    },
+    {
+     "file": "R3_L_panel_3.npz",
+     "group": "panel",
+     "color": [
+      0.31,
+      0.639,
+      0.647
+     ],
+     "tris": 1164
+    },
+    {
+     "file": "R3_L_panel_4.npz",
+     "group": "panel",
+     "color": [
+      0.427,
+      0.478,
+      0.529
+     ],
+     "tris": 2240
+    },
+    {
+     "file": "R3_L_panel_5.npz",
+     "group": "panel",
+     "color": [
+      0.498,
+      0.549,
+      0.6
+     ],
+     "tris": 1488
+    },
+    {
+     "file": "R3_L_panel_6.npz",
+     "group": "panel",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "tris": 936
+    },
+    {
+     "file": "R3_L_panel_7.npz",
+     "group": "panel",
+     "color": [
+      0.663,
+      0.749,
+      0.839
+     ],
+     "tris": 308
+    },
+    {
+     "file": "R3_L_panel_8.npz",
+     "group": "panel",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 2004
+    },
+    {
+     "file": "R3_L_panel_9.npz",
+     "group": "panel",
+     "color": [
+      0.902,
+      0.494,
+      0.133
+     ],
+     "tris": 920
+    }
+   ],
+   "kind": "rpanel_locked",
+   "sites": [
+    [
+     0,
+     0
+    ]
+   ],
+   "cell0": [
+    0.0,
+    0.0
+   ],
+   "bbox": [
+    [
+     -0.151125,
+     -0.151125,
+     -0.05000000000000002
+    ],
+    [
+     0.151125,
+     0.151125,
+     0.033
+    ]
+   ],
+   "title": "R3 \u00b7 Squeeze-release bore pins"
+  },
+  "R1": {
+   "meshes": [
+    {
+     "file": "R1_panel_0.npz",
+     "group": "panel",
+     "color": [
+      0.082,
+      0.082,
+      0.082
+     ],
+     "tris": 176
+    },
+    {
+     "file": "R1_panel_1.npz",
+     "group": "panel",
+     "color": [
+      0.18,
+      0.545,
+      0.341
+     ],
+     "tris": 344
+    },
+    {
+     "file": "R1_panel_2.npz",
+     "group": "panel",
+     "color": [
+      0.31,
+      0.639,
+      0.647
+     ],
+     "tris": 1152
+    },
+    {
+     "file": "R1_panel_3.npz",
+     "group": "panel",
+     "color": [
+      0.333,
+      0.345,
+      0.369
+     ],
+     "tris": 280
+    },
+    {
+     "file": "R1_panel_4.npz",
+     "group": "panel",
+     "color": [
+      0.427,
+      0.478,
+      0.529
+     ],
+     "tris": 2240
+    },
+    {
+     "file": "R1_panel_5.npz",
+     "group": "panel",
+     "color": [
+      0.498,
+      0.549,
+      0.6
+     ],
+     "tris": 1488
+    },
+    {
+     "file": "R1_panel_6.npz",
+     "group": "panel",
+     "color": [
+      0.604,
+      0.627,
+      0.651
+     ],
+     "tris": 1248
+    },
+    {
+     "file": "R1_panel_7.npz",
+     "group": "panel",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "tris": 96
+    },
+    {
+     "file": "R1_panel_8.npz",
+     "group": "panel",
+     "color": [
+      0.663,
+      0.749,
+      0.839
+     ],
+     "tris": 160
+    },
+    {
+     "file": "R1_panel_9.npz",
+     "group": "panel",
+     "color": [
+      0.69,
+      0.553,
+      0.341
+     ],
+     "tris": 288
+    },
+    {
+     "file": "R1_panel_10.npz",
+     "group": "panel",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 3348
+    },
+    {
+     "file": "R1_rotor_11.npz",
+     "group": "rotor",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 1004
+    },
+    {
+     "file": "R1_rotor_12.npz",
+     "group": "rotor",
+     "color": [
+      0.902,
+      0.494,
+      0.133
+     ],
+     "tris": 908
+    }
+   ],
+   "kind": "rpanel",
+   "grasps": [
+    {
+     "role": "hold",
+     "p": [
+      0.0,
+      0.0,
+      0.027
+     ],
+     "yaw": 0.0,
+     "turn": 90.0,
+     "body": "rotor"
+    }
+   ],
+   "action": "twist",
+   "arms_n": 1,
+   "tab": null,
+   "bodies": [
+    "panel",
+    "rotor"
+   ],
+   "bbox": [
+    [
+     -0.152118989873211,
+     -0.15211898987321149,
+     -0.05000000000000002
+    ],
+    [
+     0.1521189898732215,
+     0.15211898987322098,
+     0.0325
+    ]
+   ],
+   "sites": [
+    [
+     0,
+     0
+    ]
+   ],
+   "cell0": [
+    0.0,
+    0.0
+   ],
+   "title": "R1 \u00b7 Hub-twist bore cams",
+   "tagline": "C19 with its linkage moved inside a Soll-E-style frame: carry the panel by the hub key, seat it, twist 90\u00b0.",
+   "install": [
+    "Grasp the hub key (cams open; detent holds the hub, stops limit it to 0\u201390\u00b0).",
+    "Approach coarsely: the petals enter the face window and steer the panel to \u00b14 mm.",
+    "Seat: the datum and diamond pins take the last \u00b10.2 mm (~0 N).",
+    "Rotate A7 +90\u00b0: the linkage turns all four cams, eight dogs go out behind the bosses.",
+    "Release and retract; the detent clicks at 90\u00b0."
+   ],
+   "remove": [
+    "Grasp the hub key, rotate \u221290\u00b0 (cams pull the dogs in), lift straight off (~0 N)."
+   ],
+   "arms": "1",
+   "mass_g": 1093,
+   "score": 4.15,
+   "grasp": [
+    [
+     0.0,
+     0.0,
+     0.027
+    ]
+   ]
+  },
+  "R1@L": {
+   "meshes": [
+    {
+     "file": "R1_L_panel_0.npz",
+     "group": "panel",
+     "color": [
+      0.082,
+      0.082,
+      0.082
+     ],
+     "tris": 176
+    },
+    {
+     "file": "R1_L_panel_1.npz",
+     "group": "panel",
+     "color": [
+      0.18,
+      0.545,
+      0.341
+     ],
+     "tris": 344
+    },
+    {
+     "file": "R1_L_panel_2.npz",
+     "group": "panel",
+     "color": [
+      0.31,
+      0.639,
+      0.647
+     ],
+     "tris": 1152
+    },
+    {
+     "file": "R1_L_panel_3.npz",
+     "group": "panel",
+     "color": [
+      0.333,
+      0.345,
+      0.369
+     ],
+     "tris": 280
+    },
+    {
+     "file": "R1_L_panel_4.npz",
+     "group": "panel",
+     "color": [
+      0.427,
+      0.478,
+      0.529
+     ],
+     "tris": 2240
+    },
+    {
+     "file": "R1_L_panel_5.npz",
+     "group": "panel",
+     "color": [
+      0.498,
+      0.549,
+      0.6
+     ],
+     "tris": 1488
+    },
+    {
+     "file": "R1_L_panel_6.npz",
+     "group": "panel",
+     "color": [
+      0.604,
+      0.627,
+      0.651
+     ],
+     "tris": 1248
+    },
+    {
+     "file": "R1_L_panel_7.npz",
+     "group": "panel",
+     "color": [
+      0.62,
+      0.64,
+      0.66
+     ],
+     "tris": 96
+    },
+    {
+     "file": "R1_L_panel_8.npz",
+     "group": "panel",
+     "color": [
+      0.663,
+      0.749,
+      0.839
+     ],
+     "tris": 160
+    },
+    {
+     "file": "R1_L_panel_9.npz",
+     "group": "panel",
+     "color": [
+      0.69,
+      0.553,
+      0.341
+     ],
+     "tris": 288
+    },
+    {
+     "file": "R1_L_panel_10.npz",
+     "group": "panel",
+     "color": [
+      0.784,
+      0.784,
+      0.8
+     ],
+     "tris": 4352
+    },
+    {
+     "file": "R1_L_panel_11.npz",
+     "group": "panel",
+     "color": [
+      0.902,
+      0.494,
+      0.133
+     ],
+     "tris": 908
+    }
+   ],
+   "kind": "rpanel_locked",
+   "sites": [
+    [
+     0,
+     0
+    ]
+   ],
+   "cell0": [
+    0.0,
+    0.0
+   ],
+   "bbox": [
+    [
+     -0.152118989873211,
+     -0.15211898987321149,
+     -0.05000000000000002
+    ],
+    [
+     0.1521189898732215,
+     0.15211898987322098,
+     0.0325
+    ]
+   ],
+   "title": "R1 \u00b7 Hub-twist bore cams"
+  }
+ },
+ "voxel": {
+  "file": "voxel_cell.npz",
+  "tris": 7536,
+  "color": [
+   0.86,
+   0.84,
+   0.78
+  ]
+ },
+ "panel_key": "C24",
+ "box1_key": "B3",
+ "large_key": "M1",
+ "r2_top5": [
+  "R2-RD",
+  "R3-RD",
+  "R1-RD",
+  "R3",
+  "R1"
+ ]
+}

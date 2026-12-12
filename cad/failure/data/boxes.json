@@ -1,0 +1,1358 @@
+[
+ {
+  "key": "B1",
+  "evidence": {
+   "capture_mm": 3.0,
+   "insertion_N": 5,
+   "retention_N": 600,
+   "removal_N": 0,
+   "release": "reverse motion",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 4,
+   "voxels_spanned": 1,
+   "arms": 1,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "Rotating pulley key (PETG, 20 mm proud) carries the box and its 7.4 N·m CoM moment",
+    "cause": "Key on a bearing, not on structure; CoM 150 mm behind grip; off-centre payload torques the key axis",
+    "effect": "Key/bearing overload, or hub detent back-driven so dogs creep out mid-carry",
+    "S": 5,
+    "O": 3,
+    "D": 3,
+    "evidence": "summary: rotating key on front pulley, 20 mm proud; BOM: PETG handle",
+    "mitigation": "Fixed Al carry key beside a separate drive key; or pulley shaft in a lid bearing block with doubler"
+   },
+   {
+    "family": "F2",
+    "mode": "Timing belt skips a tooth: key angle reads locked, dogs part-thrown",
+    "cause": "2 N·m through a 1:1 PU belt; belt tension loss",
+    "effect": "False lock indicator; reduced dog overlap on bosses",
+    "S": 4,
+    "O": 2,
+    "D": 2,
+    "evidence": "tests: belt slip at 2 N·m; verify: key angle + A7 torque",
+    "mitigation": "Replace belt with a gear train in the back layer, add a hub-angle flag visible through a lid window"
+   },
+   {
+    "family": "F4",
+    "mode": "Four Ø19.6 cam pins in four bores of one voxel (0.2 mm clearance)",
+    "cause": "Printed boss position error ~0.2-0.3 mm across 265 mm pin spread",
+    "effect": "Pins wedge part-way; retry or forced seat scuffs bosses",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "capture: ±3 mm chamfer, then ±0.2 mm; all four pins locate",
+    "mitigation": "One round pin + one diamond pin; relieve the other two to Ø18 as dog carriers only"
+   },
+   {
+    "family": "F8",
+    "mode": "Cam dogs back-drive through belt, tube and link backlash under vibration",
+    "cause": "Detent sits at the hub; compliance in belt and fifth link",
+    "effect": "Dogs walk in; retention drops unseen",
+    "S": 4,
+    "O": 1,
+    "D": 3,
+    "evidence": "cons: belt and linkage backlash add up at the dogs",
+    "mitigation": "Over-centre cam end position at each cam, independent of the drive train"
+   },
+   {
+    "family": "F11",
+    "mode": "Broken or skipped belt leaves cams unturnable; hex fallback needs a human",
+    "cause": "Belt wear/fatigue, tube crank slip",
+    "effect": "Box cannot be released by the robot",
+    "S": 4,
+    "O": 2,
+    "D": 3,
+    "evidence": "reversibility: fallback hex on the corner pulley",
+    "mitigation": "Second grasp key on the corner pulley so the 2F-85 can drive the tube directly"
+   },
+   {
+    "family": "F7",
+    "mode": "PLA boss end ring creeps under top steel dogs (no preload, ~17 N static)",
+    "cause": "Permanent peel moment bears on ~9 mm² dog contact on a 2.5 mm PLA ring",
+    "effect": "Top of box tilts out, rattles; ring may creep-crack",
+    "S": 3,
+    "O": 2,
+    "D": 4,
+    "evidence": "study: peel load permanent, creep matters; calc_text: top ~17 N static",
+    "mitigation": "Wider arc-shaped dogs (≥90° of ring each) or a steel collar dog to cut bearing stress 3-5x"
+   },
+   {
+    "family": "F15",
+    "mode": "PU belt and sliding cam/dog steel exposed to regolith and cold",
+    "cause": "Belt embrittles at -170 °C, dust in teeth and dog slots, cold welding of cams",
+    "effect": "Drive jams or belt cracks; box stuck",
+    "S": 4,
+    "O": 4,
+    "D": 4,
+    "evidence": "BOM: PU timing belt outside the lid; steel cams/dogs",
+    "mitigation": "Sealed gear drive, dissimilar coated cam/dog pair with dry lube, dust boots on pins"
+   }
+  ]
+ },
+ {
+  "key": "B2",
+  "evidence": {
+   "capture_mm": 3.0,
+   "insertion_N": 0,
+   "retention_N": 600,
+   "removal_N": 0,
+   "release": "trigger",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 4,
+   "voxels_spanned": 1,
+   "arms": 1,
+   "cycle_life": "~5,000"
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "PETG squeeze tabs on Ø3.2 rails carry the 5 kg box while compressed",
+    "cause": "7.4 N·m CoM moment bends rails and tab roots; squeeze 100 N stacked on it",
+    "effect": "Tabs bind (dogs not fully retracted) or crack; box drops",
+    "S": 5,
+    "O": 3,
+    "D": 2,
+    "evidence": "cons: front tabs and rails carry the box weight",
+    "mitigation": "Tabs on an Al slide block with linear bushings; add a fixed carry key beside them"
+   },
+   {
+    "family": "F1",
+    "mode": "Dogs only part-retracted by long Bowden run hit boss ends on insertion",
+    "cause": "~600 mm cable, two bends: friction and stretch eat stroke",
+    "effect": "Insertion stalls; retry",
+    "S": 3,
+    "O": 3,
+    "D": 1,
+    "evidence": "calc: squeeze ~100 N, 600 mm run, two bends",
+    "mitigation": "Push-pull rod in the wall channel with an end-of-stroke adjuster"
+   },
+   {
+    "family": "F4",
+    "mode": "Four Ø19.6 dog pins in four bores of one voxel (0.2 mm clearance)",
+    "cause": "Printed boss position error ~0.2-0.3 mm across 265 mm pin spread",
+    "effect": "Pins wedge part-way; retry or forced seat scuffs bosses",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "capture: ±3 mm chamfer, then ±0.2 mm; all four pins locate",
+    "mitigation": "One round pin + one diamond pin; relieve the other two to Ø18 as dog carriers only"
+   },
+   {
+    "family": "F7",
+    "mode": "PLA boss end ring creeps under top steel dogs (no preload, ~17 N static)",
+    "cause": "Permanent peel moment bears on ~9 mm² dog contact on a 2.5 mm PLA ring",
+    "effect": "Top of box tilts out, rattles; ring may creep-crack",
+    "S": 3,
+    "O": 2,
+    "D": 4,
+    "evidence": "study: peel load permanent, creep matters; calc_text: top ~17 N static",
+    "mitigation": "Wider arc-shaped dogs (≥90° of ring each) or a steel collar dog to cut bearing stress 3-5x"
+   },
+   {
+    "family": "F10",
+    "mode": "Bowden cables stretch and fray over cycles",
+    "cause": "Two bends, high tension at every grasp",
+    "effect": "Short stroke; release then insertion become unreliable",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "reversibility: life ~5,000 (cables)",
+    "mitigation": "Swap to push-pull rod or stainless cable in PTFE liner with in-channel tensioner"
+   },
+   {
+    "family": "F11",
+    "mode": "Cable break leaves dogs locked; only a hand pull frees them",
+    "cause": "Fatigue at lid-edge bend",
+    "effect": "Robot cannot remove box",
+    "S": 4,
+    "O": 2,
+    "D": 2,
+    "evidence": "reversibility: fallback cable loop by hand",
+    "mitigation": "Front-accessible pull ring on the yoke cable the 2F-85 can grip"
+   },
+   {
+    "family": "F12",
+    "mode": "Front squeeze tabs released by a bump or a neighbour's grasp",
+    "cause": "Release trigger exposed on front face",
+    "effect": "All eight dogs retract; peel tips box off",
+    "S": 5,
+    "O": 1,
+    "D": 5,
+    "evidence": "summary: tabs 16 mm proud on the front face",
+    "mitigation": "Two-motion tabs: push-in unlock before squeeze, trigger force above handling loads"
+   },
+   {
+    "family": "F15",
+    "mode": "Bowden liner, PETG tabs and rails exposed to dust and cold",
+    "cause": "Liner stiffens, PETG embrittles, regolith on rails",
+    "effect": "Squeeze fails or tabs crack; box stuck",
+    "S": 4,
+    "O": 4,
+    "D": 4,
+    "evidence": "BOM: PETG tabs, steel rails, Bowden run",
+    "mitigation": "Bellows over the rails, metal tabs, dry-lubed cable in sealed sheath"
+   }
+  ]
+ },
+ {
+  "key": "B3",
+  "evidence": {
+   "capture_mm": 3.0,
+   "insertion_N": 40,
+   "retention_N": 600,
+   "removal_N": 0,
+   "release": "powered (SMA)",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 4,
+   "voxels_spanned": 1,
+   "arms": 1,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "PETG grasp key with contact pads on 1.5 mm lid overloaded by CoM moment during carry",
+    "cause": "5 kg CoM 150 mm behind the grip: 7.4 N·m (22 N·m at 3 g) on FDM V-rib and key root",
+    "effect": "Key or rib cracks, lid dishes; box drops from the gripper",
+    "S": 5,
+    "O": 3,
+    "D": 3,
+    "evidence": "calc: 5 kg, CoM 150 mm; BOM: grasp key PETG (FDM)",
+    "mitigation": "Machined Al key bolted through a 3 mm lid doubler; carry jaw-vertical so weight sits on the lower finger"
+   },
+   {
+    "family": "F1",
+    "mode": "Blind final approach: the carried box hides the wall from the wrist D415",
+    "cause": "Box occludes camera; ±3 mm chamfer vs base and map error",
+    "effect": "Pins miss bores; retry search",
+    "S": 3,
+    "O": 3,
+    "D": 1,
+    "evidence": "capture: ±3 mm; D415 min range 0.45 m",
+    "mitigation": "Longer 6 mm cone lead-ins on two pins; side fiducial on the box for the other arm's camera"
+   },
+   {
+    "family": "F4",
+    "mode": "Four Ø19.6 dog pins in four bores of one voxel (0.2 mm clearance)",
+    "cause": "Printed boss position error ~0.2-0.3 mm across 265 mm pin spread",
+    "effect": "Pins wedge part-way; retry or forced seat scuffs bosses",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "capture: ±3 mm chamfer, then ±0.2 mm; all four pins locate",
+    "mitigation": "One round pin + one diamond pin; relieve the other two to Ø18 as dog carriers only"
+   },
+   {
+    "family": "F2",
+    "mode": "SMA wires take a set; dogs return only part-way behind the ring",
+    "cause": "Overheated or aged NiTi resists the 8 × 2 N dog springs",
+    "effect": "Dog overlap below 1.5 mm, hidden; margin lost",
+    "S": 4,
+    "O": 2,
+    "D": 4,
+    "evidence": "calc: 2 Ø0.5 wires, ~4 % strain, 11 mm stroke",
+    "mitigation": "Stronger return spring on the yoke and a lid flag showing yoke position"
+   },
+   {
+    "family": "F11",
+    "mode": "SMA release fails via fingertip contacts; no robot-reachable backup",
+    "cause": "Contact miss, wire break or fatigue; pull-loop sits in the wall channel, human only",
+    "effect": "Box stuck on the wall until a human intervenes",
+    "S": 4,
+    "O": 3,
+    "D": 3,
+    "evidence": "reversibility: fallback pull-loop through wall channel (not robot reachable)",
+    "mitigation": "Add a front pull-tab on the yoke cable under a lid cover the 2F-85 can grip as mechanical override"
+   },
+   {
+    "family": "F12",
+    "mode": "SMA wires in the 4 mm +Y wall channel heated toward transition by payload heat",
+    "cause": "Payload electronics warm the bay; low-As NiTi; no temperature interlock",
+    "effect": "All dogs retract in service; peel tips box off the wall",
+    "S": 5,
+    "O": 1,
+    "D": 4,
+    "evidence": "cons: SMA dislikes hot payloads; keep channel insulated",
+    "mitigation": "High-As (≥90 °C) NiTi, insulated channel, plus a dog lock-out spring needing 2 A pulse margin"
+   },
+   {
+    "family": "F7",
+    "mode": "PLA boss end ring creeps under top steel dogs (no preload, ~17 N static)",
+    "cause": "Permanent peel moment bears on ~9 mm² dog contact on a 2.5 mm PLA ring",
+    "effect": "Top of box tilts out, rattles; ring may creep-crack",
+    "S": 3,
+    "O": 2,
+    "D": 4,
+    "evidence": "study: peel load permanent, creep matters; calc_text: top ~17 N static",
+    "mitigation": "Wider arc-shaped dogs (≥90° of ring each) or a steel collar dog to cut bearing stress 3-5x"
+   },
+   {
+    "family": "F15",
+    "mode": "SMA release self-actuates in lunar day heat; slow radiative cooling",
+    "cause": "NiTi As ~70-90 °C below +120 °C surface; vacuum, regolith in dog slots, FDM parts embrittle",
+    "effect": "Uncommanded release or dogs stuck retracted; box falls or jams",
+    "S": 5,
+    "O": 4,
+    "D": 4,
+    "evidence": "lunar range -170..+120 °C; BOM: SMA wires, PETG feet/key",
+    "mitigation": "High-temperature SMA in a MLI-wrapped back layer, dust boots on pins, space-grade polymer feet"
+   }
+  ]
+ },
+ {
+  "key": "B4",
+  "evidence": {
+   "capture_mm": 3.0,
+   "insertion_N": 0,
+   "retention_N": 150,
+   "removal_N": 0,
+   "release": "trigger",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 1,
+   "voxels_spanned": 1,
+   "arms": 1,
+   "cycle_life": "~5,000"
+  },
+  "modes": [
+   {
+    "family": "F1",
+    "mode": "Hooks miss the bottom strut on the tilted, blind hang-on path",
+    "cause": "Hook shank 0.3 mm over strut; 9 mm drop; occluded D415",
+    "effect": "Hooks land on the strut; retry",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "capture: ±3 mm height; verify: hang force at the drop",
+    "mitigation": "Deeper hook throat and flared hook tips; check hang force before the swing"
+   },
+   {
+    "family": "F2",
+    "mode": "Top dog pin locks while hooks sit on top of the strut",
+    "cause": "Swing still closes; no hook-seat indicator",
+    "effect": "Bottom edge unhooked, hidden",
+    "S": 4,
+    "O": 2,
+    "D": 2,
+    "evidence": "verify: tab gap (D415) only covers the top pin",
+    "mitigation": "Hook-seat flag visible on the front face; F/T hang-weight check gates the swing"
+   },
+   {
+    "family": "F3",
+    "mode": "PETG squeeze tabs carry 5 kg moment and steer the swing",
+    "cause": "7.4 N·m CoM moment on tabs and rails; swing reaction",
+    "effect": "Tabs bind or crack; box drops or swings off hooks",
+    "S": 5,
+    "O": 3,
+    "D": 2,
+    "evidence": "cons: tilt swings top ~30 mm out",
+    "mitigation": "Fixed Al carry key plus tabs on an Al slide block"
+   },
+   {
+    "family": "F9",
+    "mode": "Single top dog pin carries all peel",
+    "cause": "One tension element; peel SF 1.7 at 3 g",
+    "effect": "Top boss ring fails; box rotates off the hooks and falls",
+    "S": 5,
+    "O": 2,
+    "D": 4,
+    "evidence": "calc_text: peel SF ~1.7 at 3 g; ~29 N static",
+    "mitigation": "Dog pins in the ±Y bores on the same yoke (variant: ~2.5 at 3 g)"
+   },
+   {
+    "family": "F7",
+    "mode": "PLA boss end ring creeps under top steel dogs (no preload, ~29 N static)",
+    "cause": "Permanent peel moment bears on ~9 mm² dog contact on a 2.5 mm PLA ring",
+    "effect": "Top of box tilts out, rattles; ring may creep-crack",
+    "S": 3,
+    "O": 3,
+    "D": 4,
+    "evidence": "study: peel load permanent, creep matters; calc_text: top ~29 N static",
+    "mitigation": "Wider arc-shaped dogs (≥90° of ring each) or a steel collar dog to cut bearing stress 3-5x"
+   },
+   {
+    "family": "F13",
+    "mode": "Swing and lift lever the box on the 5 × 5 PLA bottom strut",
+    "cause": "Hook pads pivot on the strut; arm pose error adds force",
+    "effect": "Strut cracked or bent; voxel damaged",
+    "S": 5,
+    "O": 2,
+    "D": 2,
+    "evidence": "calc: hooks ~154 N in the strut",
+    "mitigation": "Hinge on the bottom boss (hanger pin) instead of the strut; compliant swing under F/T limit"
+   },
+   {
+    "family": "F11",
+    "mode": "Single Bowden cable break locks the top pin",
+    "cause": "Fatigue at lid-edge bend",
+    "effect": "Robot cannot remove box",
+    "S": 4,
+    "O": 2,
+    "D": 2,
+    "evidence": "reversibility: fallback cable loop by hand",
+    "mitigation": "Front-accessible pull ring on the cable the 2F-85 can grip"
+   },
+   {
+    "family": "F15",
+    "mode": "Hooks, tab rails and Bowden run exposed to dust and cold",
+    "cause": "Regolith on strut seats and rails, liner stiffens, PETG embrittles",
+    "effect": "Hooks seat high or release jams",
+    "S": 4,
+    "O": 4,
+    "D": 4,
+    "evidence": "BOM: PETG tabs, Bowden run, Al hooks",
+    "mitigation": "Shrouded rails, metal tabs, sealed cable; self-cleaning hook seats"
+   }
+  ]
+ },
+ {
+  "key": "B5",
+  "evidence": {
+   "capture_mm": 4.0,
+   "insertion_N": 15,
+   "retention_N": 600,
+   "removal_N": 0,
+   "release": "powered (SMA)",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 4,
+   "voxels_spanned": 1,
+   "arms": 1,
+   "cycle_life": "100,000+ (coupling)"
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "PETG grasp key with pads on 1.5 mm lid overloaded by CoM moment during carry",
+    "cause": "5 kg CoM 150 mm behind the grip: 7.4 N·m (22 N·m at 3 g) on FDM V-rib and key root",
+    "effect": "Key or rib cracks, lid dishes; box drops from the gripper",
+    "S": 5,
+    "O": 3,
+    "D": 3,
+    "evidence": "calc: 5 kg, CoM 150 mm; BOM: grasp key PETG (FDM)",
+    "mitigation": "Machined Al key bolted through a 3 mm lid doubler; carry jaw-vertical so weight sits on the lower finger"
+   },
+   {
+    "family": "F11",
+    "mode": "Spigot SMA cannot retract dogs loaded by the constant peel",
+    "cause": "~68 N static coupling tension; friction on steel lip vs short SMA wire",
+    "effect": "Box stuck on adapter",
+    "S": 4,
+    "O": 3,
+    "D": 3,
+    "evidence": "tests: SMA release under 50 N preload; calc: 204 N at 3 g",
+    "mitigation": "Ramp on the ring lip plus robot push-in during the pulse to unload the dogs"
+   },
+   {
+    "family": "F4",
+    "mode": "Adapter's four Ø19.6 pins in four bores of one voxel",
+    "cause": "Printed boss position error",
+    "effect": "Adapter wedges on first install",
+    "S": 3,
+    "O": 2,
+    "D": 2,
+    "evidence": "capture: adapter ±3 mm then ±0.2 mm",
+    "mitigation": "Round + diamond pins on the adapter; other two relieved"
+   },
+   {
+    "family": "F1",
+    "mode": "Box docking on the adapter misses dowels",
+    "cause": "±4 mm spigot capture, dowels ±0.1 mm",
+    "effect": "Retry",
+    "S": 3,
+    "O": 2,
+    "D": 1,
+    "evidence": "capture: ±4 mm then ±0.1 mm",
+    "mitigation": "Longer dowel lead-ins than the spigot"
+   },
+   {
+    "family": "F7",
+    "mode": "PLA boss end ring creeps under top steel dogs (no preload, ~17 N static)",
+    "cause": "Permanent peel moment bears on ~9 mm² dog contact on a 2.5 mm PLA ring",
+    "effect": "Top of box tilts out, rattles; ring may creep-crack",
+    "S": 3,
+    "O": 2,
+    "D": 4,
+    "evidence": "study: peel load permanent, creep matters; calc_text: top ~17 N static",
+    "mitigation": "Wider arc-shaped dogs (≥90° of ring each) or a steel collar dog to cut bearing stress 3-5x"
+   },
+   {
+    "family": "F12",
+    "mode": "SMA wires in the spigot and +Y channel heated toward transition by payload heat",
+    "cause": "Payload electronics warm the bay; low-As NiTi; no temperature interlock",
+    "effect": "All dogs retract in service; peel tips box off the wall",
+    "S": 5,
+    "O": 1,
+    "D": 4,
+    "evidence": "cons: SMA dislikes hot payloads; keep channel insulated",
+    "mitigation": "High-As (≥90 °C) NiTi, insulated channel, plus a dog lock-out spring needing 2 A pulse margin"
+   },
+   {
+    "family": "F10",
+    "mode": "Two electrical interfaces (key pads, wires) wear or oxidise",
+    "cause": "Every removal pulses through contacts",
+    "effect": "Intermittent release",
+    "S": 3,
+    "O": 2,
+    "D": 2,
+    "evidence": "cons: two SMA releases and contact fingertips",
+    "mitigation": "Gold-on-gold sprung contacts; resistance check before the pulse"
+   },
+   {
+    "family": "F15",
+    "mode": "SMA release self-actuates in lunar day heat; slow radiative cooling; dust jams spigot dogs",
+    "cause": "NiTi As ~70-90 °C below +120 °C surface; vacuum, regolith in dog slots, FDM parts embrittle",
+    "effect": "Uncommanded release or dogs stuck retracted; box falls or jams",
+    "S": 5,
+    "O": 4,
+    "D": 4,
+    "evidence": "lunar range -170..+120 °C; BOM: SMA wires, PETG feet/key",
+    "mitigation": "High-temperature SMA in a MLI-wrapped back layer, dust boots on pins, space-grade polymer feet"
+   }
+  ]
+ },
+ {
+  "key": "B6",
+  "evidence": {
+   "capture_mm": 3.0,
+   "insertion_N": 10,
+   "retention_N": 300,
+   "removal_N": 0,
+   "release": "powered (SMA)",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 2,
+   "voxels_spanned": 2,
+   "arms": 1,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F4",
+    "mode": "43.6 mm pin baseline turns cross-seam lateral error into box yaw",
+    "cause": "±1.5 mm voxel-to-voxel error gives ~2° yaw",
+    "effect": "Box edges move ~5 mm vs 3 mm gaps: clash with neighbours",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "info: seam pins 43.6 mm apart, diamond across the seam",
+    "mitigation": "Angle reference from a D-pin in a shared side boss (~300 mm lever) instead of the second seam pin"
+   },
+   {
+    "family": "F4",
+    "mode": "Out-of-plane voxel step defeats 4 push-in dogs across 2 voxels",
+    "cause": "Dog top only 0.6 mm below boss end; voxel step >0.6 mm keeps dogs inside bores",
+    "effect": "Dogs on recessed voxel(s) never latch, hidden; margin lost",
+    "S": 4,
+    "O": 3,
+    "D": 4,
+    "evidence": "code: DOG_Z 0.6 mm under boss end; checks: lattice-error 8/8 pass (in-plane only)",
+    "mitigation": "Per-pin axial float (sprung dog carrier, ~2 mm travel) so every pin seats on its own boss face"
+   },
+   {
+    "family": "F9",
+    "mode": "Two seam pins near the centre carry all peel",
+    "cause": "Short lever; SF 1.8 at 3 g",
+    "effect": "Upper seam boss ring fails; box falls",
+    "S": 5,
+    "O": 2,
+    "D": 4,
+    "evidence": "calc_text: ~82 N at 3 g, SF ~1.8",
+    "mitigation": "Add D-pins with dogs in the four shared corner bosses (variant: SF ~3)"
+   },
+   {
+    "family": "F7",
+    "mode": "PLA boss end ring creeps under top steel dogs (no preload, ~27 N static)",
+    "cause": "Permanent peel moment bears on ~9 mm² dog contact on a 2.5 mm PLA ring",
+    "effect": "Top of box tilts out, rattles; ring may creep-crack",
+    "S": 3,
+    "O": 3,
+    "D": 4,
+    "evidence": "study: peel load permanent, creep matters; calc_text: top ~27 N static",
+    "mitigation": "Wider arc-shaped dogs (≥90° of ring each) or a steel collar dog to cut bearing stress 3-5x"
+   },
+   {
+    "family": "F3",
+    "mode": "PETG grasp key with pads on 1.5 mm lid overloaded by CoM moment during carry",
+    "cause": "5 kg CoM 150 mm behind the grip: 7.4 N·m (22 N·m at 3 g) on FDM V-rib and key root",
+    "effect": "Key or rib cracks, lid dishes; box drops from the gripper",
+    "S": 5,
+    "O": 3,
+    "D": 3,
+    "evidence": "calc: 5 kg, CoM 150 mm; BOM: grasp key PETG (FDM)",
+    "mitigation": "Machined Al key bolted through a 3 mm lid doubler; carry jaw-vertical so weight sits on the lower finger"
+   },
+   {
+    "family": "F11",
+    "mode": "SMA release fails via fingertip contacts; no robot-reachable backup",
+    "cause": "Contact miss, wire break or fatigue; pull-loop sits in the wall channel, human only",
+    "effect": "Box stuck on the wall until a human intervenes",
+    "S": 4,
+    "O": 3,
+    "D": 3,
+    "evidence": "reversibility: fallback pull-loop through wall channel (not robot reachable)",
+    "mitigation": "Add a front pull-tab on the yoke cable under a lid cover the 2F-85 can grip as mechanical override"
+   },
+   {
+    "family": "F12",
+    "mode": "SMA wires in the 4 mm +Y wall channel heated toward transition by payload heat",
+    "cause": "Payload electronics warm the bay; low-As NiTi; no temperature interlock",
+    "effect": "All dogs retract in service; peel tips box off the wall",
+    "S": 5,
+    "O": 1,
+    "D": 4,
+    "evidence": "cons: SMA dislikes hot payloads; keep channel insulated",
+    "mitigation": "High-As (≥90 °C) NiTi, insulated channel, plus a dog lock-out spring needing 2 A pulse margin"
+   },
+   {
+    "family": "F15",
+    "mode": "SMA release self-actuates in lunar day heat; slow radiative cooling",
+    "cause": "NiTi As ~70-90 °C below +120 °C surface; vacuum, regolith in dog slots, FDM parts embrittle",
+    "effect": "Uncommanded release or dogs stuck retracted; box falls or jams",
+    "S": 5,
+    "O": 4,
+    "D": 4,
+    "evidence": "lunar range -170..+120 °C; BOM: SMA wires, PETG feet/key",
+    "mitigation": "High-temperature SMA in a MLI-wrapped back layer, dust boots on pins, space-grade polymer feet"
+   }
+  ]
+ },
+ {
+  "key": "B7",
+  "evidence": {
+   "capture_mm": 4.0,
+   "insertion_N": 20,
+   "retention_N": 300,
+   "removal_N": 0,
+   "release": "powered (SMA)",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 4,
+   "voxels_spanned": 4,
+   "arms": 1,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F4",
+    "mode": "Four rigid steel D-pins in four voxels fight lattice pitch error",
+    "cause": "No float: 0.2 mm clearance; ±1.5 mm voxel error",
+    "effect": "Pins wedge, or play when span grows",
+    "S": 3,
+    "O": 4,
+    "D": 3,
+    "evidence": "capture: ±4 mm, repeatability ±0.5 mm; no lattice-error check for B",
+    "mitigation": "Two D-pins locate (round+slot sense), other two on sprung radial float"
+   },
+   {
+    "family": "F4",
+    "mode": "Out-of-plane voxel step defeats 4 single push-in dogs across 4 voxels",
+    "cause": "Dog top only 0.6 mm below boss end; voxel step >0.6 mm keeps dogs inside bores",
+    "effect": "Dogs on recessed voxel(s) never latch, hidden; margin lost",
+    "S": 4,
+    "O": 3,
+    "D": 4,
+    "evidence": "code: DOG_Z 0.6 mm under boss end; checks: lattice-error 8/8 pass (in-plane only)",
+    "mitigation": "Per-pin axial float (sprung dog carrier, ~2 mm travel) so every pin seats on its own boss face"
+   },
+   {
+    "family": "F9",
+    "mode": "Single dog on part of a shared boss ring carries the top peel",
+    "cause": "~75 N est. per D-pin; SF 1.5 at 3 g",
+    "effect": "Top D-pin dog shears the ring edge; box falls",
+    "S": 5,
+    "O": 3,
+    "D": 4,
+    "evidence": "calc_text: ~49 N at 3 g vs ~75 N, SF ~1.5",
+    "mitigation": "Two dogs per D-pin (variant) and hooks on the central diamond bars as secondary catch"
+   },
+   {
+    "family": "F13",
+    "mode": "Wedged steel D-pin or edge-loaded dog cracks a shared PLA boss",
+    "cause": "Pin fight plus 2.5 mm ring wall",
+    "effect": "Boss of this and the neighbour's site damaged",
+    "S": 5,
+    "O": 2,
+    "D": 4,
+    "evidence": "cons: D-pins highly loaded; pads on neighbours' bosses",
+    "mitigation": "Float in the D-pins; PETG sleeve on the D-pin flank"
+   },
+   {
+    "family": "F3",
+    "mode": "PETG grasp key with pads on 1.5 mm lid overloaded by CoM moment during carry",
+    "cause": "5 kg CoM 150 mm behind the grip: 7.4 N·m (22 N·m at 3 g) on FDM V-rib and key root",
+    "effect": "Key or rib cracks, lid dishes; box drops from the gripper",
+    "S": 5,
+    "O": 3,
+    "D": 3,
+    "evidence": "calc: 5 kg, CoM 150 mm; BOM: grasp key PETG (FDM)",
+    "mitigation": "Machined Al key bolted through a 3 mm lid doubler; carry jaw-vertical so weight sits on the lower finger"
+   },
+   {
+    "family": "F11",
+    "mode": "SMA release fails via fingertip contacts; no robot-reachable backup",
+    "cause": "Contact miss, wire break or fatigue; pull-loop sits in the wall channel, human only",
+    "effect": "Box stuck on the wall until a human intervenes",
+    "S": 4,
+    "O": 3,
+    "D": 3,
+    "evidence": "reversibility: fallback pull-loop through wall channel (not robot reachable)",
+    "mitigation": "Add a front pull-tab on the yoke cable under a lid cover the 2F-85 can grip as mechanical override"
+   },
+   {
+    "family": "F15",
+    "mode": "SMA release self-actuates in lunar day heat; slow radiative cooling",
+    "cause": "NiTi As ~70-90 °C below +120 °C surface; vacuum, regolith in dog slots, FDM parts embrittle",
+    "effect": "Uncommanded release or dogs stuck retracted; box falls or jams",
+    "S": 5,
+    "O": 4,
+    "D": 4,
+    "evidence": "lunar range -170..+120 °C; BOM: SMA wires, PETG feet/key",
+    "mitigation": "High-temperature SMA in a MLI-wrapped back layer, dust boots on pins, space-grade polymer feet"
+   }
+  ]
+ },
+ {
+  "key": "M1",
+  "evidence": {
+   "capture_mm": 3.0,
+   "insertion_N": 220,
+   "retention_N": 1650,
+   "removal_N": 0,
+   "release": "powered (SMA)",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 2,
+   "voxels_spanned": 6,
+   "arms": 2,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "Each PETG lid key carries ~10 kg (2x 2F-85 rating) with ~15 N·m on a 2 mm lid",
+    "cause": "20 kg box split over two FDM keys; CoM 150 mm behind grip; 3 g handling",
+    "effect": "Key/rib cracks or lid dents; 20 kg box drops",
+    "S": 5,
+    "O": 4,
+    "D": 3,
+    "evidence": "study: ~10 kg per arm; calc: ~15 N·m per wrist; BOM: PETG handles",
+    "mitigation": "Machined keys on lid brackets tied into the Al side-wall channels; carry jaw-vertical"
+   },
+   {
+    "family": "F4",
+    "mode": "Out-of-plane voxel step defeats 22 push-in dogs across 6 voxels",
+    "cause": "Dog top only 0.6 mm below boss end; voxel step >0.6 mm keeps dogs inside bores",
+    "effect": "Dogs on recessed voxel(s) never latch, hidden; margin lost",
+    "S": 3,
+    "O": 4,
+    "D": 4,
+    "evidence": "code: DOG_Z 0.6 mm under boss end; checks: lattice-error 8/8 pass (in-plane only)",
+    "mitigation": "Per-pin axial float (sprung dog carrier, ~2 mm travel) so every pin seats on its own boss face"
+   },
+   {
+    "family": "F11",
+    "mode": "Six SMA modules must all fire through contacts on both arms",
+    "cause": "Series release; ~20 N actuator vs 8 dog springs + cable friction",
+    "effect": "One module holds; box stuck",
+    "S": 4,
+    "O": 4,
+    "D": 3,
+    "evidence": "calc: six ~20 N actuators; reversibility: pull-rings via lid service port (human)",
+    "mitigation": "Robot-grippable pull tab per module yoke at the lid; actuator sized ≥2x spring load"
+   },
+   {
+    "family": "F5",
+    "mode": "~220 N push for 22 dogs from a wheeled base through two keys",
+    "cause": "Dog bevel forces add; base on wheels",
+    "effect": "Base slides, partial click",
+    "S": 3,
+    "O": 3,
+    "D": 1,
+    "evidence": "summary: push 220 N",
+    "mitigation": "Lower-rate dog springs or staggered dog heights so clicks occur in sequence"
+   },
+   {
+    "family": "F6",
+    "mode": "Arms out of step lifting while SMAs are hot",
+    "cause": "Both grasps carry the release current and the lift",
+    "effect": "One side still latched; box racks",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "remove: both arms grasp, pulse, coordinated lift",
+    "mitigation": "Single release circuit fed from either handle; release confirmed before lift"
+   },
+   {
+    "family": "F9",
+    "mode": "One datum round pin carries all 196 N weight in one PLA boss",
+    "cause": "Floating Ø14 pins only catch after ~3 mm sag",
+    "effect": "Boss cracks; voxel damaged",
+    "S": 5,
+    "O": 1,
+    "D": 4,
+    "evidence": "code: FLOAT_R 7 in Ø20 bores; study: weight on bottom-centre boss",
+    "mitigation": "Second weight-bearing pin in the bottom row's side bores, slotted vertically for load sharing"
+   },
+   {
+    "family": "F12",
+    "mode": "SMA wires in six back-layer actuators heated toward transition by payload heat",
+    "cause": "Payload electronics warm the bay; low-As NiTi; no temperature interlock",
+    "effect": "All dogs retract in service; peel tips box off the wall",
+    "S": 5,
+    "O": 1,
+    "D": 4,
+    "evidence": "cons: SMA dislikes hot payloads; keep channel insulated",
+    "mitigation": "High-As (≥90 °C) NiTi, insulated channel, plus a dog lock-out spring needing 2 A pulse margin"
+   },
+   {
+    "family": "F15",
+    "mode": "SMA release self-actuates in lunar day heat; slow radiative cooling (six actuators)",
+    "cause": "NiTi As ~70-90 °C below +120 °C surface; vacuum, regolith in dog slots, FDM parts embrittle",
+    "effect": "Uncommanded release or dogs stuck retracted; box falls or jams",
+    "S": 5,
+    "O": 4,
+    "D": 4,
+    "evidence": "lunar range -170..+120 °C; BOM: SMA wires, PETG feet/key",
+    "mitigation": "High-temperature SMA in a MLI-wrapped back layer, dust boots on pins, space-grade polymer feet"
+   }
+  ]
+ },
+ {
+  "key": "M2",
+  "evidence": {
+   "capture_mm": 3.0,
+   "insertion_N": 230,
+   "retention_N": 1710,
+   "removal_N": 20,
+   "release": "trigger",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 2,
+   "voxels_spanned": 6,
+   "arms": 2,
+   "cycle_life": "1,000+"
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "Each PETG lid key carries ~10 kg (2x 2F-85 rating) with ~15 N·m on a 2 mm lid",
+    "cause": "20 kg box split over two FDM keys; CoM 150 mm behind grip; 3 g handling",
+    "effect": "Key/rib cracks or lid dents; 20 kg box drops",
+    "S": 5,
+    "O": 4,
+    "D": 3,
+    "evidence": "study: ~10 kg per arm; calc: ~15 N·m per wrist; BOM: PETG handles",
+    "mitigation": "Machined keys on lid brackets tied into the Al side-wall channels; carry jaw-vertical"
+   },
+   {
+    "family": "F4",
+    "mode": "Out-of-plane voxel step defeats 22 push-in dogs across 6 voxels",
+    "cause": "Dog top only 0.6 mm below boss end; voxel step >0.6 mm keeps dogs inside bores",
+    "effect": "Dogs on recessed voxel(s) never latch, hidden; margin lost",
+    "S": 3,
+    "O": 4,
+    "D": 4,
+    "evidence": "code: DOG_Z 0.6 mm under boss end; checks: lattice-error 8/8 pass (in-plane only)",
+    "mitigation": "Per-pin axial float (sprung dog carrier, ~2 mm travel) so every pin seats on its own boss face"
+   },
+   {
+    "family": "F6",
+    "mode": "Arm 2 must hold >150 N on the plunger through the lift while arm 1 reacts",
+    "cause": "Release only lasts while pulled; arms out of step",
+    "effect": "Dogs re-extend or drag across rings",
+    "S": 4,
+    "O": 3,
+    "D": 2,
+    "evidence": "remove: arm 2 pulls +Y handle >150 N, both pull off",
+    "mitigation": "Over-centre latch on the plunger: one pull holds release open until reset"
+   },
+   {
+    "family": "F13",
+    "mode": "Release pull drags loaded dogs across PLA boss end rings",
+    "cause": "150 N plunger reaction pulls the box out against the dogs",
+    "effect": "Ring edges scored",
+    "S": 4,
+    "O": 2,
+    "D": 4,
+    "evidence": "reversibility: voxel_load_N 20",
+    "mitigation": "Plunger reacts inside the box (lid-to-back-plate strut) so no net pull on dogs"
+   },
+   {
+    "family": "F11",
+    "mode": "One Bowden cable must retract 23 latches",
+    "cause": "Friction and stretch over a long run",
+    "effect": "Release stroke short; box stuck",
+    "S": 4,
+    "O": 3,
+    "D": 2,
+    "evidence": "cons: one long cable to 23 latches; life 1,000+",
+    "mitigation": "Split into two cable trees, one per handle, with adjusters"
+   },
+   {
+    "family": "F9",
+    "mode": "Saddle hook carries all weight in one PLA bore",
+    "cause": "Single bearing point; toe ~60 N",
+    "effect": "Boss cracks; voxel damaged",
+    "S": 5,
+    "O": 1,
+    "D": 4,
+    "evidence": "calc_text: 196 N into one boss through saddle",
+    "mitigation": "Two sprung saddles in the bottom row side voxels (variant)"
+   },
+   {
+    "family": "F5",
+    "mode": "~230 N push to cam 22 dogs and the hook toe",
+    "cause": "Dog and toe bevels",
+    "effect": "Base slides; partial click",
+    "S": 3,
+    "O": 3,
+    "D": 1,
+    "evidence": "summary: push 230 N",
+    "mitigation": "Lower-rate springs, staggered dog heights"
+   },
+   {
+    "family": "F15",
+    "mode": "Long Bowden run and sprung hook carriage exposed to dust and cold",
+    "cause": "Regolith in carriage, liner stiffens",
+    "effect": "Release jams; box stuck",
+    "S": 4,
+    "O": 4,
+    "D": 4,
+    "evidence": "BOM: Bowden cables, sprung saddle",
+    "mitigation": "Sealed carriage, dry-lubed cable in sealed sheath"
+   }
+  ]
+ },
+ {
+  "key": "M3",
+  "evidence": {
+   "capture_mm": 6.0,
+   "insertion_N": 220,
+   "retention_N": 1650,
+   "removal_N": 0,
+   "release": "powered (SMA)",
+   "release_backup": false,
+   "printed_preload": true,
+   "rigid_locators": 2,
+   "voxels_spanned": 6,
+   "arms": 2,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "Each PETG lid key carries ~10 kg (2x 2F-85 rating) with ~15 N·m on a 2 mm lid",
+    "cause": "20 kg box split over two FDM keys; CoM 150 mm behind grip; 3 g handling",
+    "effect": "Key/rib cracks or lid dents; 20 kg box drops",
+    "S": 5,
+    "O": 4,
+    "D": 3,
+    "evidence": "study: ~10 kg per arm; calc: ~15 N·m per wrist; BOM: PETG handles",
+    "mitigation": "Machined keys on lid brackets tied into the Al side-wall channels; carry jaw-vertical"
+   },
+   {
+    "family": "F11",
+    "mode": "One ~20 N SMA actuator per side drives 11 cables and 22 dogs",
+    "cause": "~44 N+ of dog springs plus cable friction exceeds actuator force",
+    "effect": "Dogs don't retract; box stuck",
+    "S": 4,
+    "O": 4,
+    "D": 3,
+    "evidence": "tests: release with 11 cables per actuator; C20 actuator ~20 N",
+    "mitigation": "One actuator per voxel module (as M1), or a larger actuator sized ≥2x spring load"
+   },
+   {
+    "family": "F7",
+    "mode": "TPU pads carrying the dog preload take compression set",
+    "cause": "Ball pushes box ~150 N off wall; TPU 95A creeps",
+    "effect": "Preload lost; box rattles on dogs",
+    "S": 3,
+    "O": 4,
+    "D": 4,
+    "evidence": "calc: ~450 N dog preload at 3 g; BOM: TPU pads",
+    "mitigation": "Steel Belleville stacks carry the preload; pads only as stops"
+   },
+   {
+    "family": "F7",
+    "mode": "Steel ball on PLA bore edge indents under constant weight",
+    "cause": "Line contact on 2.5 mm ring edge",
+    "effect": "Box sags; seat repeatability lost",
+    "S": 3,
+    "O": 3,
+    "D": 4,
+    "evidence": "principle: Ø25 ball on lowest bore edge carries 196 N",
+    "mitigation": "Conforming Ø19.8 saddle bearing on the bore wall; keep the vee as relieved pin"
+   },
+   {
+    "family": "F4",
+    "mode": "Out-of-plane voxel step defeats 22 push-in dogs across 6 voxels",
+    "cause": "Dog top only 0.6 mm below boss end; voxel step >0.6 mm keeps dogs inside bores",
+    "effect": "Dogs on recessed voxel(s) never latch, hidden; margin lost",
+    "S": 3,
+    "O": 3,
+    "D": 4,
+    "evidence": "code: DOG_Z 0.6 mm under boss end; checks: lattice-error 8/8 pass (in-plane only)",
+    "mitigation": "Per-pin axial float (sprung dog carrier, ~2 mm travel) so every pin seats on its own boss face"
+   },
+   {
+    "family": "F6",
+    "mode": "Each arm powers one actuator; one contact miss leaves half latched",
+    "cause": "Two independent circuits through two grasps",
+    "effect": "Box racks on lift",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "info: one actuator per handle",
+    "mitigation": "Cross-wire both actuators to both handles"
+   },
+   {
+    "family": "F5",
+    "mode": "~220 N push for 22 dogs",
+    "cause": "Dog bevel forces",
+    "effect": "Base slides",
+    "S": 3,
+    "O": 3,
+    "D": 1,
+    "evidence": "summary: push 220 N",
+    "mitigation": "Staggered dog heights"
+   },
+   {
+    "family": "F15",
+    "mode": "SMA release self-actuates in lunar day heat; slow radiative cooling; TPU pads embrittle",
+    "cause": "NiTi As ~70-90 °C below +120 °C surface; vacuum, regolith in dog slots, FDM parts embrittle",
+    "effect": "Uncommanded release or dogs stuck retracted; box falls or jams",
+    "S": 5,
+    "O": 4,
+    "D": 4,
+    "evidence": "lunar range -170..+120 °C; BOM: SMA wires, PETG feet/key",
+    "mitigation": "High-temperature SMA in a MLI-wrapped back layer, dust boots on pins, space-grade polymer feet"
+   }
+  ]
+ },
+ {
+  "key": "M4",
+  "evidence": {
+   "capture_mm": 4.0,
+   "insertion_N": 60,
+   "retention_N": 1800,
+   "removal_N": 0,
+   "release": "powered (SMA)",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 1,
+   "voxels_spanned": 6,
+   "arms": 2,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "Each PETG lid key carries ~10 kg (2x 2F-85 rating) with ~15 N·m on a 2 mm lid",
+    "cause": "20 kg box split over two FDM keys; CoM 150 mm behind grip; 3 g handling",
+    "effect": "Key/rib cracks or lid dents; 20 kg box drops",
+    "S": 5,
+    "O": 4,
+    "D": 3,
+    "evidence": "study: ~10 kg per arm; calc: ~15 N·m per wrist; BOM: PETG handles",
+    "mitigation": "Machined keys on lid brackets tied into the Al side-wall channels; carry jaw-vertical"
+   },
+   {
+    "family": "F11",
+    "mode": "Six adapter SMA sleeves must all open through pogo contacts",
+    "cause": "Series release, two contact interfaces",
+    "effect": "One coupling holds; box stuck",
+    "S": 4,
+    "O": 4,
+    "D": 3,
+    "evidence": "cons: two electrical paths (box → pogo → adapter)",
+    "mitigation": "Mechanical sleeve-release linkage per stud driven from the lid handle"
+   },
+   {
+    "family": "F7",
+    "mode": "TPU float bushings carry peel tension of five studs",
+    "cause": "Constant peel on elastomer",
+    "effect": "Top studs creep; box lifts off at top",
+    "S": 3,
+    "O": 4,
+    "D": 4,
+    "evidence": "BOM: TPU 95A float bushings ±3 mm",
+    "mitigation": "Steel ball-cage float plate with spring centring; elastomer only for centring"
+   },
+   {
+    "family": "F2",
+    "mode": "Wide stud groove lets balls latch with stud part-seated",
+    "cause": "5.6 mm groove; no seat signal",
+    "effect": "Box loose, hidden",
+    "S": 3,
+    "O": 2,
+    "D": 3,
+    "evidence": "code: Z_GROOVE 12.2-17.8 mm",
+    "mitigation": "Tapered groove flank pulling stud to a hard seat; seat switch per coupling"
+   },
+   {
+    "family": "F6",
+    "mode": "Two-arm push and pulse-lift",
+    "cause": "Coordinated lift needed",
+    "effect": "Retry",
+    "S": 3,
+    "O": 2,
+    "D": 2,
+    "evidence": "arms: 2 (coordinated)",
+    "mitigation": "Release confirmed by current before lift"
+   },
+   {
+    "family": "F9",
+    "mode": "Bottom-centre adapter's four dogs carry the box weight",
+    "cause": "~300 N adapter capacity",
+    "effect": "Adapter boss fails; voxel damaged",
+    "S": 5,
+    "O": 1,
+    "D": 4,
+    "evidence": "calc_text: ~300 N per adapter",
+    "mitigation": "Weight shared by bottom row adapters"
+   },
+   {
+    "family": "F10",
+    "mode": "Pogo contacts and coupling balls wear",
+    "cause": "Each removal",
+    "effect": "Intermittent release",
+    "S": 3,
+    "O": 2,
+    "D": 2,
+    "evidence": "reversibility: wear coupling balls/groove",
+    "mitigation": "Hardened grooves; contact resistance check"
+   },
+   {
+    "family": "F15",
+    "mode": "SMA release self-actuates in lunar day heat; slow radiative cooling; ball-lock couplings dust-jam",
+    "cause": "NiTi As ~70-90 °C below +120 °C surface; vacuum, regolith in dog slots, FDM parts embrittle",
+    "effect": "Uncommanded release or dogs stuck retracted; box falls or jams",
+    "S": 5,
+    "O": 4,
+    "D": 4,
+    "evidence": "lunar range -170..+120 °C; BOM: SMA wires, PETG feet/key",
+    "mitigation": "High-temperature SMA in a MLI-wrapped back layer, dust boots on pins, space-grade polymer feet"
+   }
+  ]
+ },
+ {
+  "key": "M5",
+  "evidence": {
+   "capture_mm": 3.0,
+   "insertion_N": 0,
+   "retention_N": 1650,
+   "removal_N": 0,
+   "release": "trigger",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 2,
+   "voxels_spanned": 6,
+   "arms": 2,
+   "cycle_life": "10,000+"
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "Each arm carries ~10 kg on PETG squeeze tabs (2x 2F-85 rating)",
+    "cause": "15 N·m moment on tabs/rails plus 180 N squeeze",
+    "effect": "Tabs bind or crack; box drops",
+    "S": 5,
+    "O": 4,
+    "D": 3,
+    "evidence": "calc_text: ~10 kg per arm, ~15 N·m per wrist",
+    "mitigation": "Fixed Al carry key per arm; tabs only actuate"
+   },
+   {
+    "family": "F5",
+    "mode": "~180 N squeeze vs 235 N 2F-85 limit",
+    "cause": "Cable friction over lid edge",
+    "effect": "Dogs part-retracted; jam or stuck",
+    "S": 4,
+    "O": 3,
+    "D": 1,
+    "evidence": "calc_text: ~180 N, little margin",
+    "mitigation": "Squeeze releases a cam bar (variant) to cut force"
+   },
+   {
+    "family": "F4",
+    "mode": "Out-of-plane voxel step defeats 22 push-in dogs across 6 voxels",
+    "cause": "Dog top only 0.6 mm below boss end; voxel step >0.6 mm keeps dogs inside bores",
+    "effect": "Dogs on recessed voxel(s) never latch, hidden; margin lost",
+    "S": 3,
+    "O": 4,
+    "D": 4,
+    "evidence": "code: DOG_Z 0.6 mm under boss end; checks: lattice-error 8/8 pass (in-plane only)",
+    "mitigation": "Per-pin axial float (sprung dog carrier, ~2 mm travel) so every pin seats on its own boss face"
+   },
+   {
+    "family": "F6",
+    "mode": "Both arms must hold the squeeze through carry and lift",
+    "cause": "One gripper lapses",
+    "effect": "Half the dogs extend; box racks",
+    "S": 4,
+    "O": 3,
+    "D": 2,
+    "evidence": "cons: both arms keep squeezing",
+    "mitigation": "Latched-open yoke reset by contact with the wall"
+   },
+   {
+    "family": "F10",
+    "mode": "Two Bowden runs with lid-edge bends stretch",
+    "cause": "Every carry",
+    "effect": "Short stroke",
+    "S": 3,
+    "O": 3,
+    "D": 2,
+    "evidence": "cons: long Bowden runs with bends",
+    "mitigation": "Push-pull rods with adjusters"
+   },
+   {
+    "family": "F12",
+    "mode": "Front squeeze tabs released by a bump",
+    "cause": "Trigger on front lid",
+    "effect": "Half the dogs retract",
+    "S": 5,
+    "O": 1,
+    "D": 5,
+    "evidence": "summary: tabs 16 mm proud",
+    "mitigation": "Two-motion tabs"
+   },
+   {
+    "family": "F1",
+    "mode": "Blind two-arm approach of a 919 mm box",
+    "cause": "Box occludes cameras",
+    "effect": "Retry",
+    "S": 3,
+    "O": 3,
+    "D": 1,
+    "evidence": "capture: datum ±3 mm",
+    "mitigation": "Longer datum cones; side fiducials"
+   },
+   {
+    "family": "F15",
+    "mode": "Bowden runs and tab rails exposed to dust and cold",
+    "cause": "Liner stiffens, PETG embrittles",
+    "effect": "Squeeze fails; box stuck",
+    "S": 4,
+    "O": 4,
+    "D": 4,
+    "evidence": "BOM: PETG tabs, Bowden cables",
+    "mitigation": "Sealed cables, metal tabs, rail bellows"
+   }
+  ]
+ },
+ {
+  "key": "M6",
+  "evidence": {
+   "capture_mm": 3.0,
+   "insertion_N": 160,
+   "retention_N": 1200,
+   "removal_N": 20,
+   "release": "trigger",
+   "release_backup": false,
+   "printed_preload": false,
+   "rigid_locators": 2,
+   "voxels_spanned": 9,
+   "arms": 2,
+   "cycle_life": "1,000+"
+  },
+  "modes": [
+   {
+    "family": "F3",
+    "mode": "Each PETG lid key carries ~10 kg (2x 2F-85 rating) with ~15 N·m on a 2 mm lid",
+    "cause": "20 kg box split over two FDM keys; CoM 150 mm behind grip; 3 g handling",
+    "effect": "Key/rib cracks or lid dents; 20 kg box drops",
+    "S": 5,
+    "O": 4,
+    "D": 3,
+    "evidence": "study: ~10 kg per arm; calc: ~15 N·m per wrist; BOM: PETG handles",
+    "mitigation": "Machined keys on lid brackets tied into the Al side-wall channels; carry jaw-vertical"
+   },
+   {
+    "family": "F4",
+    "mode": "Out-of-plane voxel step defeats 16 push-in dogs across 9 voxels",
+    "cause": "Dog top only 0.6 mm below boss end; voxel step >0.6 mm keeps dogs inside bores",
+    "effect": "Dogs on recessed voxel(s) never latch, hidden; margin lost",
+    "S": 3,
+    "O": 4,
+    "D": 4,
+    "evidence": "code: DOG_Z 0.6 mm under boss end; checks: lattice-error 8/8 pass (in-plane only)",
+    "mitigation": "Per-pin axial float (sprung dog carrier, ~2 mm travel) so every pin seats on its own boss face"
+   },
+   {
+    "family": "F6",
+    "mode": "Arm 2 must hold >150 N on the plunger during the lift",
+    "cause": "Release lasts only while pulled",
+    "effect": "Dogs re-extend or drag",
+    "S": 4,
+    "O": 3,
+    "D": 2,
+    "evidence": "remove: arm 2 pulls >150 N, then pull off",
+    "mitigation": "Over-centre plunger latch"
+   },
+   {
+    "family": "F13",
+    "mode": "Release pull drags loaded dogs across PLA rings",
+    "cause": "Plunger reaction",
+    "effect": "Ring edges scored",
+    "S": 4,
+    "O": 2,
+    "D": 4,
+    "evidence": "reversibility: voxel_load_N 20",
+    "mitigation": "React plunger inside the box"
+   },
+   {
+    "family": "F11",
+    "mode": "One cable retracts 16 latches",
+    "cause": "Friction and stretch",
+    "effect": "Box stuck",
+    "S": 4,
+    "O": 3,
+    "D": 2,
+    "evidence": "cons: one long release cable to 16 latches",
+    "mitigation": "Two cable trees with adjusters"
+   },
+   {
+    "family": "F9",
+    "mode": "Lowest pull margin; datum weight in one boss",
+    "cause": "16 pins; pull SF 2.04",
+    "effect": "Boss fails; voxel damaged",
+    "S": 5,
+    "O": 1,
+    "D": 4,
+    "evidence": "checks: pull_sf 2.04, moment SF 3.08",
+    "mitigation": "Add dog pins in middle-row ±Y bores"
+   },
+   {
+    "family": "F5",
+    "mode": "~160 N push",
+    "cause": "Dog bevels",
+    "effect": "Base slides",
+    "S": 3,
+    "O": 2,
+    "D": 1,
+    "evidence": "summary: push 160 N",
+    "mitigation": "Staggered dog heights"
+   },
+   {
+    "family": "F15",
+    "mode": "Long Bowden run and plunger exposed to dust and cold",
+    "cause": "Liner stiffens",
+    "effect": "Release jams",
+    "S": 4,
+    "O": 4,
+    "D": 4,
+    "evidence": "BOM: Bowden cable, plunger",
+    "mitigation": "Sealed cable and plunger"
+   }
+  ]
+ }
+]

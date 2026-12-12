@@ -1,0 +1,4 @@
+{"family": "deck", "key": "G", "name": "Wide splayed deck pair (layout G)",
+ "params": {"x_m": 0.27, "y_m": 0.44, "h_p": 0.05, "alpha": 20.0, "beta": 30.0},
+ "ballast": {"front": 160.0, "rear": 90.0}, "bins": true,
+ "note": "CONOPS-driven revision of layout F (lunar.conops search + refine); ballast sized for 50 mm tip margin incl. the 220 N M1 push"}

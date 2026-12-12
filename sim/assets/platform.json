@@ -1,0 +1,4 @@
+{"family": "deck", "key": "H", "name": "T-slot tower pair (layout H)", "frame": "tslot",
+ "params": {"x_m": 0.38, "y_m": 0.32, "h_p": 0.45, "alpha": 90.0, "beta": 60.0},
+ "ballast": {"front": 140.0, "rear": 100.0}, "bins": true,
+ "note": "Layout G's task-driven arm placement rebuilt from standard 45-series T-slot + flat plates: A1 horizontal on a vertical plate, each tower turned 60 deg outward on the deck (lunar.conops tslot + tslot_refine search)"}

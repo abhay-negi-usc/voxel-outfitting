@@ -1,0 +1,20 @@
+work_package,subsystem,item,qty,notes
+A,Mount structure,"45x45 T-slot extrusion, 45-series (e.g. item Profile 8 45x45 / 80/20 45 mm equiv.)","26 pcs, see cut_list.csv","COTS, cut to length"
+A,Mount structure,"45x90 T-slot extrusion, 45-series","4 pcs, see cut_list.csv","COTS, cut to length"
+A,Mount structure,"Arm adapter plate 250 x 250 x 15 mm, Al 6061-T6",2,machine: iiwa base bolt pattern + rail bolt holes (cad/adapter_plate.dxf)
+A,Mount structure,"Tower base plate ~304 x 277 x 10 mm, Al 6061-T6",2,machine: post holes at the 60 deg tower heading + outrigger holes (cad/base_plate_L.dxf / _R)
+A,Mount structure,Corner brackets + T-nuts + M8 SHCS (45-series),~60 sets,COTS; add 2 gusset plates per post foot if the stiffness check asks for it
+B,Adapter deck,838 x 838 mm deck on the SMB: 40x40 T-slot grid + 3 mm Al skin,1,interface plate between SMB top and everything above; drill to SMB top pattern
+C,Ballast,"Ballast bin, ~200 (x) x 640 (y) x 340 (z) mm, steel sheet, bolted to the chassis ends",2,"front holds 140 kg, rear 100 kg (steel plate / lead; regolith is too light, see README)"
+D,Equipment mounts,"Sunrise cabinet stack fixture (2 cabinets, 500 x 483 x 190 each, 20 mm gap)",1,rear-centre of deck; keep fan faces clear
+D,Equipment mounts,"Marine battery tray + strap (330 x 173 x 240, 28 kg)",1,rear-left strip
+D,Equipment mounts,"Inverter bracket (420 x 110 x 220, stood on its side)",1,rear-right strip
+D,Equipment mounts,Compute / network box mount (300 x 200 x 100) on the cabinet stack,1,
+D,Equipment mounts,OAK-D bracket on the top outer edge of each ballast bin,2,front + rear
+D,Equipment mounts,"E-stop pedestal, cable looms and strain reliefs",1 set,E-stop at the rear
+OTS,Purchased,Super Mega Bot mobile base,1,
+OTS,Purchased,KUKA LBR iiwa 14 R820 + Sunrise cabinet,2,
+OTS,Purchased,Robotiq 2F-85 gripper (custom V-groove fingertips),2,
+OTS,Purchased,Intel RealSense D415 + wrist bracket,2,
+OTS,Purchased,Luxonis OAK-D,2,
+OTS,Purchased,"Marine battery, DC-AC inverter, compute/network",1 each,

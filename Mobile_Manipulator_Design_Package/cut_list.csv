@@ -1,0 +1,5 @@
+item,profile,length_mm,qty,end_cut,notes
+E1,"45x45 mm T-slot, 10 mm slot (45-series)",70,8,square,tower post / rail
+E2,"45x45 mm T-slot, 10 mm slot (45-series)",160,10,square,tower post / rail
+E3,"45x45 mm T-slot, 10 mm slot (45-series)",520,8,square,tower post / rail
+E4,"45x90 mm T-slot, 10 mm slot (45-series)",275,4,square,"outrigger rail laid flat (90 mm face down), bolted across the deck grid"

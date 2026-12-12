@@ -1,0 +1,408 @@
+[
+ {
+  "key": "C15",
+  "redesign": {
+   "change": "Four identical Ø19.6 dog pins became an exact-constraint set: pin 1 round datum, pin 3 diamond (flats across the datum line), pins 2 and 4 relieved to Ø18.8.",
+   "families": [
+    "F4"
+   ],
+   "images": [
+    "underside"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F4",
+    "mode": "Datum + diamond pins still need the boss pair to within their 0.2 mm clearance",
+    "cause": "Boss position error ±0.3 mm between bores 1 and 3 along the tangential direction",
+    "effect": "Slight seating force on the diamond lands; relieved pins float freely",
+    "S": 3,
+    "O": 1,
+    "D": 2,
+    "evidence": "code: exact_pin(pin_body, BORE_PIN_ROLES[k]) - round / Ø18.8 relieved / diamond flats ±8 mm; dogs still reach 1.2 mm past the bore on a relieved pin",
+    "mitigation": "Residual only: seat-force test with bosses offset ±0.3 mm; open the diamond lands to 0.3 mm clearance if needed"
+   }
+  ]
+ },
+ {
+  "key": "C18",
+  "redesign": {
+   "change": "Red 2F-85 pull key on a cable over an idler to a drum under the hub unlocks the spider unpowered (~7 mm pull); steel wave spring restored for preload.",
+   "families": [
+    "F11",
+    "F7"
+   ],
+   "images": [
+    "hero",
+    "underside"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F11",
+    "mode": "Flat cells, servo or firmware fault: the robot must unlock with the mechanical override key",
+    "cause": "BLE listening drains cells; no charging path; servo or firmware fault",
+    "effect": "Removal takes a second grasp and a ~60 N, ~7 mm pull (back-drives the servo); no human needed",
+    "S": 2,
+    "O": 4,
+    "D": 2,
+    "evidence": "code: override_parts() drum R26 + idler + cable + Override pull key; calc override_pull_N 60, pull 6.8 mm",
+    "mitigation": "Residual: back-driving may wear servo gears; add a slip hub on the pinion and fingertip-contact power as a second electrical path"
+   },
+   {
+    "family": "F7",
+    "mode": "PLA diamond bars creep under the wedge-pad clamp; the wave spring follows",
+    "cause": "Sustained bar bending at ~20 N per arm",
+    "effect": "Preload drops slowly instead of being lost; no rattle within the spring travel",
+    "S": 2,
+    "O": 2,
+    "D": 4,
+    "evidence": "code: statics now include 'Wave spring (preload)' (only the thrust washer is dropped); calc ~20 N wave-spring preload",
+    "mitigation": "Residual: bars still carry the clamp; move the pads nearer the nodes if creep is measured"
+   },
+   {
+    "family": "F12",
+    "mode": "Override key pulled by a bump or snag leaves the spider open while BLE still reports locked",
+    "cause": "Exposed pull key; ~60 N, 7 mm pull opens the arms and nothing re-locks them",
+    "effect": "Panel held only by its noses until the next check",
+    "S": 4,
+    "O": 1,
+    "D": 3,
+    "evidence": "new in rev B: Override pull key on the skin at R48 next to the handle",
+    "mitigation": "Firmware re-checks servo position on each wake and re-locks; recess the key in a collar"
+   }
+  ]
+ },
+ {
+  "key": "C19",
+  "redesign": {
+   "change": "Four identical Ø19.6 cam pins became one round datum, one opposite diamond and two Ø18.8 relieved pins.",
+   "families": [
+    "F4"
+   ],
+   "images": [
+    "underside"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F4",
+    "mode": "Datum + diamond pins still need the boss pair to within their 0.2 mm clearance",
+    "cause": "Boss position error between bores 1 and 3 tangentially",
+    "effect": "Slight seat force on the diamond lands; relieved pins and their cams float",
+    "S": 3,
+    "O": 1,
+    "D": 2,
+    "evidence": "code: exact_pin(c19.pin_body, BORE_PIN_ROLES[k]); diamond flats at ±8 mm leave a 1.8 mm wall by the cam slot",
+    "mitigation": "Residual only: seat and twist torque test with bosses offset ±0.3 mm"
+   }
+  ]
+ },
+ {
+  "key": "C20",
+  "redesign": {
+   "change": "Red 2F-85 override key whose cable pulls the dog yoke (10 mm = dogs in, then lifts the panel); twin-wire SMA at 2.5x spring load; datum/diamond/relieved pins.",
+   "families": [
+    "F11",
+    "F4"
+   ],
+   "images": [
+    "hero",
+    "underside"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F11",
+    "mode": "Release fails: SMA or contacts (now backed by the override key) or a shared Bowden cable / yoke breaks (not backed up)",
+    "cause": "Cable fray or slip at one of four long Bowden runs; SMA/contact faults are covered by the override",
+    "effect": "That pin's dogs stay out; lift stalls",
+    "S": 4,
+    "O": 2,
+    "D": 3,
+    "evidence": "code: override_key(-36,-36) with cable to the yoke; calc sma_N 40 vs 16 N springs, override 25 N / 10 mm",
+    "mitigation": "Residual: yoke and cables remain a shared path; solid push-pull rods instead of Bowden cables would remove it"
+   },
+   {
+    "family": "F4",
+    "mode": "Datum + diamond pins still need the boss pair to within their 0.2 mm clearance",
+    "cause": "Boss position error between bores 1 and 3",
+    "effect": "Slight seating force; relieved pins float",
+    "S": 3,
+    "O": 1,
+    "D": 2,
+    "evidence": "code: exact_pin(pin_body, BORE_PIN_ROLES[k]) in build_parts",
+    "mitigation": "Residual only: seat-force test with bosses offset ±0.3 mm"
+   },
+   {
+    "family": "F12",
+    "mode": "Override key pulled by a snag retracts the dogs",
+    "cause": "Exposed pull key, ~25 N over 10 mm",
+    "effect": "Unlatched only while held: the spring-returned key lets the dogs snap back out",
+    "S": 2,
+    "O": 2,
+    "D": 3,
+    "evidence": "new in rev B: Override pull key on the diagonal at (-36, -36)",
+    "mitigation": "Raise the key return spring to ~40 N or recess it in a collar"
+   }
+  ]
+ },
+ {
+  "key": "C21",
+  "redesign": {
+   "change": "A four-disc steel spring stack on each draw hook's stud stores the ~40 N clamp preload, so PLA strut creep only relaxes it slightly.",
+   "families": [
+    "F7"
+   ],
+   "images": [
+    "section"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F7",
+    "mode": "PLA corner struts creep under the toggle clamp; the disc springs take it up",
+    "cause": "Sustained ~40 N bending of 5 x 5 PLA struts",
+    "effect": "0.3 mm creep lowers preload by ~12 N instead of losing it; no rattle",
+    "S": 2,
+    "O": 2,
+    "D": 4,
+    "evidence": "code: 'Hook disc springs k' on each hook; calc ~40 N/mm stack, ~1 mm travel",
+    "mitigation": "Residual: struts still carry 40 N; check preload after a week at 40 °C"
+   }
+  ]
+ },
+ {
+  "key": "C22",
+  "redesign": {
+   "change": "One valve core and line per bladder (no manifold), butyl-lined bladders, radiused stainless ferrule at each nose, datum/diamond/relieved noses, vacuum pulse on venting.",
+   "families": [
+    "F9",
+    "F7",
+    "F4",
+    "F11"
+   ],
+   "images": [
+    "section",
+    "underside"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F9",
+    "mode": "One puncture or leaking line deflates that bladder only",
+    "cause": "Bladder damage (neck now bends over a steel ferrule, not the PLA boss edge) or a line joint leak",
+    "effect": "Retention drops from ~200 N to ~150 N on three bores until the next visit",
+    "S": 3,
+    "O": 2,
+    "D": 3,
+    "evidence": "code: Air lines (Ø3 PU, one per bladder), four valve cores in the block, Nose ferrule k",
+    "mitigation": "Residual: robot reads all four port pressures each visit and replaces a failed bladder cartridge"
+   },
+   {
+    "family": "F7",
+    "mode": "Bladders still leak down slowly; retention fades between visits",
+    "cause": "Permeation (butyl liner ~10x lower than TPU), valve-core seep",
+    "effect": "Loose panel if visits are months apart",
+    "S": 4,
+    "O": 3,
+    "D": 2,
+    "evidence": "code: bladder material 'TPU 95A (butyl-lined, aramid-reinforced)'; calc: re-check and top up each visit",
+    "mitigation": "Residual, inherent to air retention: wax-fill variant or a mechanical latch would remove it but is a different concept"
+   },
+   {
+    "family": "F4",
+    "mode": "Datum + diamond noses still need the boss pair within 0.2 mm",
+    "cause": "Boss position error between bores 1 and 3",
+    "effect": "Slight seating force; relieved noses float",
+    "S": 3,
+    "O": 1,
+    "D": 2,
+    "evidence": "code: nose_tube(role=BORE_PIN_ROLES[k]) - round / Ø18.8 / diamond flats",
+    "mitigation": "Residual only"
+   },
+   {
+    "family": "F11",
+    "mode": "Aged bladder keeps a set after venting",
+    "cause": "Elastomer set",
+    "effect": "Lift drags the bladder through the PLA bore",
+    "S": 4,
+    "O": 1,
+    "D": 3,
+    "evidence": "rev B remove step: vent with a short vacuum pulse per port; replaceable bladders",
+    "mitigation": "Residual: watch lift force; swap bladder cartridges on a schedule"
+   },
+   {
+    "family": "F2",
+    "mode": "Four-port nozzle seals on three cores; one bladder is not inflated",
+    "cause": "Docking misalignment on the 2 x 2 port face",
+    "effect": "Panel held on three bores",
+    "S": 3,
+    "O": 2,
+    "D": 2,
+    "evidence": "new in rev B: 4-core docking face replaces the single valve",
+    "mitigation": "Robot checks each port pressure before releasing the grasp"
+   }
+  ]
+ },
+ {
+  "key": "C23",
+  "redesign": {
+   "change": "Square catch shelves 0.6 mm under the bars (key does removal) raise retention ~60 to ~150 N; key catches lock under two riveted stainless lugs.",
+   "families": [
+    "F12",
+    "F3",
+    "F11"
+   ],
+   "images": [
+    "section",
+    "exploded"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F12",
+    "mode": "Outward pull or shock releases the panel (closest: unintended release)",
+    "cause": "Only by overloading tongues or bars: square shelves cannot cam out",
+    "effect": "Panel falls off",
+    "S": 5,
+    "O": 1,
+    "D": 5,
+    "evidence": "code: tongue_local() B_SQ/C_SQ shelf at z -5.6; calc total_retain_N 150 (was 60)",
+    "mitigation": "Residual: pull test to bar damage on a printed face"
+   },
+   {
+    "family": "F9",
+    "mode": "Square catches pass a shock pull into the slender diamond bars",
+    "cause": "~20 N per tongue ~30 mm from a node takes a 5 x 5 PLA bar to ~30 MPa",
+    "effect": "Bar cracks before the panel lets go (voxel damage)",
+    "S": 4,
+    "O": 1,
+    "D": 5,
+    "evidence": "new in rev B: retention limit moved from the catch angle to the bars",
+    "mitigation": "Tongues nearer the nodes or on the corner struts (C17 variant)"
+   },
+   {
+    "family": "F3",
+    "mode": "Key catches lose the panel during carry",
+    "cause": "Only if a catch spring breaks: catches now lock under stainless lips with square faces",
+    "effect": "Panel drops on the way to the rack",
+    "S": 5,
+    "O": 1,
+    "D": 2,
+    "evidence": "code: Catch lugs (stainless, riveted) with lips at z top-4.5 over the key catches",
+    "mitigation": "Residual only"
+   },
+   {
+    "family": "F11",
+    "mode": "A tongue is not levered clear and there is no pull-off fallback any more",
+    "cause": "Shelf clears the bar by only ~0.8 mm at the 15° lever; dirt in the window",
+    "effect": "Removal stalls until the key is reseated",
+    "S": 4,
+    "O": 2,
+    "D": 1,
+    "evidence": "rev B trade: square catches (C_SQ n = 2.0) rotate to n ≈ -0.8 at RELEASE_DEG 15",
+    "mitigation": "Blades drive each tongue to a 20° stop; F/T check on key lift"
+   }
+  ]
+ },
+ {
+  "key": "C24",
+  "redesign": {
+   "change": "Seam pin 2 is now a real diamond pin (flats across the seam), so the two-voxel pin pair is exactly constrained.",
+   "families": [
+    "F4"
+   ],
+   "images": [
+    "section"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F4",
+    "mode": "Two-voxel pin pair: install jam removed; panel still ties shear along the seam in service",
+    "cause": "Diamond pin frees the seam-normal direction (±1.8 mm) but both pins hold shear along the seam",
+    "effect": "Small cyclic loads on dogs and boss rings from lattice shear",
+    "S": 2,
+    "O": 2,
+    "D": 4,
+    "evidence": "code: exact_pin(c19.pin_body, SEAM_PIN_ROLES[k]); section shows the narrower diamond pin",
+    "mitigation": "Residual: measure relative voxel motion with and without the panel"
+   }
+  ]
+ },
+ {
+  "key": "C25",
+  "redesign": {
+   "change": "Red 2F-85 override key pulls the dog yoke (10 mm, then lifts); twin-wire SMA (5x springs); seam pin 2 a real diamond pin.",
+   "families": [
+    "F11",
+    "F4"
+   ],
+   "images": [
+    "hero",
+    "section"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F11",
+    "mode": "Release fails only if the short shared cable or yoke breaks",
+    "cause": "SMA/contact faults are covered by the override; two short cables in the foot remain shared",
+    "effect": "Dogs stay out; lift stalls",
+    "S": 4,
+    "O": 1,
+    "D": 3,
+    "evidence": "code: override_key(-36,-36) cable to the yoke; calc sma_N 40 vs 8 N springs",
+    "mitigation": "Residual only"
+   },
+   {
+    "family": "F4",
+    "mode": "Two-voxel pin pair: install jam removed; panel still ties shear along the seam",
+    "cause": "Diamond pin frees the seam-normal direction; shear along the seam still held",
+    "effect": "Small cyclic loads on dogs and boss rings",
+    "S": 2,
+    "O": 2,
+    "D": 4,
+    "evidence": "code: exact_pin(pin_body, SEAM_PIN_ROLES[k])",
+    "mitigation": "Residual: measure relative voxel motion with the panel on"
+   },
+   {
+    "family": "F12",
+    "mode": "Override key pulled by a snag retracts the dogs",
+    "cause": "Exposed pull key, ~15 N over 10 mm",
+    "effect": "Unlatched only while held (spring-returned key)",
+    "S": 2,
+    "O": 2,
+    "D": 3,
+    "evidence": "new in rev B: Override pull key at (-36, -36)",
+    "mitigation": "Stiffer key return spring or a recessed collar"
+   }
+  ]
+ },
+ {
+  "key": "C26",
+  "redesign": {
+   "change": "Four rigid PETG wedges became two crowned datum wedges on one diagonal plus two acetal wedges on steel springs (±1 mm) on the other.",
+   "families": [
+    "F4"
+   ],
+   "images": [
+    "underside"
+   ]
+  },
+  "modes": [
+   {
+    "family": "F4",
+    "mode": "Datum wedge pair on two voxels' bars still sets one diagonal rigidly",
+    "cause": "Voxel-to-voxel error along the datum diagonal beyond the 0.2 mm wedge clearance",
+    "effect": "Crowned datum face rides on a bar; slight seat force; sprung pair absorbs ±1 mm",
+    "S": 3,
+    "O": 2,
+    "D": 2,
+    "evidence": "code: wedge_local(crown=True) at DATUM_K, Sprung centring wedges + Wedge springs (±1 mm) at SPRUNG_K",
+    "mitigation": "Residual: seat-force test with one voxel offset 1 mm; open datum clearance if needed"
+   }
+  ]
+ }
+]
