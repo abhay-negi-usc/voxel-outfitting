@@ -182,9 +182,10 @@ def state(key: str, p):
 
 # ------------------------------------------------------------------ inset renderer
 class Inset:
-    def __init__(self, key: str, scale: float = 1.0):
+    def __init__(self, key: str, scale: float = 1.0, bare: bool = False):
+        """bare: render only the two 3D panes (no header, callouts, status or footer) -> frame() returns them."""
         self.key, self.sp = key, SPECS[key]
-        self.s = scale
+        self.s, self.bare = scale, bare
         self.W, self.H = int(IW * scale), int(IH * scale)
         self.pw, self.ph = self.W, self.H - int((HEAD + FOOT) * scale)
         s = bench_setup(key)
@@ -269,7 +270,7 @@ class Inset:
         p.enable_parallel_projection()
         p.reset_camera(bounds=b)
         p.camera.zoom(1.25)
-        sh = np.array([0.0, 0.0, 0.16 * (b[5] - b[4])])        # geometry left of centre: callouts on the right
+        sh = np.array([0.0, 0.0, 0.0 if bare else 0.16 * (b[5] - b[4])])   # leave room for callouts on the right
         p.camera.focal_point = tuple(np.array(p.camera.focal_point) + sh)
         p.camera.position = tuple(np.array(p.camera.position) + sh)
         p.enable_anti_aliasing("msaa", multi_samples=8)
@@ -333,6 +334,10 @@ class Inset:
         self.p.renderers[0].reset_camera_clipping_range()
         self.p.render()
         img = Image.fromarray(self.p.screenshot(return_img=True))
+        if self.bare:
+            xs = int(self.pw * PANE_SPLIT)
+            ImageDraw.Draw(img).line([(xs, 12), (xs, self.ph - 12)], fill=RULE, width=max(1, int(2 * self.s)))
+            return img
         # labels
         L = []
         for text, prefix, inst in self.sp["labels"]:

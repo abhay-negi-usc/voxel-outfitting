@@ -65,3 +65,11 @@ Every grasp key and squeeze tab now has two reamed Ø4.1 peg sockets per grip fa
 
 ## Lunar showcase
 `lunar_showcase.py` writes `out/lunar_showcase/`. The first video is the top-4 panels: a shared transport leg, then 2x2 quadrants from the container pick on, with design names only. The second is the M1 large box, held by both arms, with the mechanism cutaway inset from `lunar_mech_overlay.compose`; that module now also handles push-in boxes, using the push depth from the logged pose. 720p copies are written too.
+
+## Slide-deck media (no text in frame)
+
+`deck_clips.py` writes label-free clips and stills for the project slide deck to `out/deck/` (H.264, each under
+20 MB): the lunar transport leg, the top-4 2x2 (`lunar_showcase.panels(bare=True)`), the M1 box run, looping
+X-ray + section mechanism views (`lunar_mech_overlay.Inset(..., bare=True)`), the rev B vs rev C grasp clip
+(`newton_replay.py wrench R2-RD --bare`), and CAD stills with their caption strip cropped off. The slides carry
+all the words.

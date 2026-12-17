@@ -5,8 +5,8 @@
   insert  <key>  : rev C install with contact dynamics (large-offset case): carried by fingertip contact only on a
                    compliant wrist, petals steer, pins enter the bores, release, press the centre, seated.
 Poses come from the simulation histories (grasp/results/*.npz); geometry from the CAD builders.
-Usage: ../.venv/bin/python newton_replay.py wrench R1 [--res DIR] ;  ... insert R2-RD
-Output: out/sim/grasp/<kind>_<key>.mp4
+Usage: ../.venv/bin/python newton_replay.py wrench R1 [--res DIR] [--bare] ;  ... insert R2-RD
+Output: out/sim/grasp/<kind>_<key>.mp4  (--bare: no text at all -> <kind>_<key>_bare.mp4, for slides)
 """
 from __future__ import annotations
 
@@ -96,7 +96,17 @@ def grip_mats(prefix, M, jaw):
     return {prefix + k: M @ G for k, G in group_mats(jaw).items()}
 
 
+BARE = False                     # --bare: no text in the frame (captions live on the slide instead)
+
+
+class _NoText:
+    def SetInput(self, _):
+        pass
+
+
 def label(p, text, pos, size, color="#121212", bg=0.85):
+    if BARE:
+        return _NoText()
     a = p.add_text(text, position=pos, viewport=True, font_size=size, color=color)
     tp = a.GetTextProperty()
     tp.SetBackgroundColor(1, 1, 1)
@@ -186,7 +196,7 @@ def wrench(key: str, res: Path, case: str | None = None, grip: int = 100):
     hq_n = min(info[r]["z"]["hq"].shape[0] for r in info)
     dtf, t0, tc, fstep, ncyc = (float(z["dt_frame"]), float(z["t0"]), float(z["tcyc"]), float(z["fstep"]), int(z["ncyc"]))
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / f"wrench_{key}.mp4"
+    path = OUT / f"wrench_{key}{'_bare' if BARE else ''}.mp4"
     p.open_movie(str(path), framerate=FPS, quality=7)
     from_q = lambda q0, q1: math.degrees(2 * math.acos(min(1.0, abs(float(np.dot(q0, q1))))))
     i0 = int(round(t0 / dtf)) - 1
@@ -263,7 +273,7 @@ def insert(key: str, res: Path, case: str = "large offset", rev: str = "C"):
     dtf = float(z["dt_frame"])
     t_rel = float(z["t_rel"])
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / f"insert_{key}.mp4"
+    path = OUT / f"insert_{key}{'_bare' if BARE else ''}.mp4"
     p.open_movie(str(path), framerate=FPS, quality=7)
     n = HQ.shape[0]
     for f in range(n):
@@ -297,7 +307,9 @@ if __name__ == "__main__":
     ap.add_argument("keys", nargs="+")
     ap.add_argument("--res", default=str(RES))
     ap.add_argument("--case")
+    ap.add_argument("--bare", action="store_true", help="no text in the frame")
     a = ap.parse_args()
+    BARE = a.bare
     for k in a.keys:
         if a.kind == "wrench":
             wrench(k, Path(a.res), a.case)

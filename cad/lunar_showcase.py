@@ -74,17 +74,19 @@ class Clip:
         return (self.f0 + len(self.mj["frames"])) / 30.0
 
 
-def panels():
+def panels(bare: bool = False):
+    """bare: no text at all (for slides) -> out/lunar_showcase/bare/1_top4_panels.mp4, no posters."""
     tt = titles()
     clips = {k: Clip(k) for k in TOP4}
     W, H = 1920, 1080
     qw, qh = (W - GAP) // 2, (H - GAP) // 2
     pos = [(0, 0), (qw + GAP, 0), (0, qh + GAP), (qw + GAP, qh + GAP)]
-    labels = {k: text_layer((qw, qh), tt[k], 26, (22, 16)) for k in TOP4}
-    head = text_layer((W, H), "Top four panel designs", 40, (40, 30))
+    blank = Image.new("RGBA", (qw, qh), (0, 0, 0, 0))
+    labels = {k: blank if bare else text_layer((qw, qh), tt[k], 26, (22, 16)) for k in TOP4}
+    head = Image.new("RGBA", (W, H), (0, 0, 0, 0)) if bare else text_layer((W, H), "Top four panel designs", 40, (40, 30))
     t_end = max(c.end for c in clips.values()) + 1.5
-    DST.mkdir(parents=True, exist_ok=True)
-    out = DST / "1_top4_panels.mp4"
+    out = (DST / "bare" if bare else DST) / "1_top4_panels.mp4"
+    out.parent.mkdir(parents=True, exist_ok=True)
     wr = imageio.get_writer(out, fps=30, codec="libx264", quality=8, macro_block_size=8, ffmpeg_params=["-preset", "medium"])
     n = int(t_end * 30)
     posters = {}
@@ -115,7 +117,7 @@ def panels():
             canvas.paste(f.convert("RGB"), (0, 0))
         wr.append_data(np.asarray(canvas))
         for tag, ts in (("transport", 8.0), ("pick", T_SPLIT + 6.5), ("install", 38.0)):
-            if tag not in posters and t >= ts:
+            if not bare and tag not in posters and t >= ts:
                 posters[tag] = DST / f"1_top4_panels_{tag}.jpg"
                 canvas.save(posters[tag], quality=90)
         if i % 300 == 0:
